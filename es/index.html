@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../theme.js"></script>
+<script defer src="../xor.js"></script>
+<title>Andrés Funes | Arquitectura de software, backend y pagos</title>
+<meta name="description" content="Hector Andrés Funes, ingeniero de software especializado en arquitectura backend y pagos. Java, Kotlin y plataformas de pagos en MercadoLibre, MercadoPago, dLocal y Crowder.">
+<link rel="canonical" href="https://andresfunes.github.io/es/">
+<link rel="alternate" hreflang="en" href="https://andresfunes.github.io/">
+<link rel="alternate" hreflang="es" href="https://andresfunes.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://andresfunes.github.io/">
+<meta property="og:type" content="profile"><meta property="og:title" content="Andrés Funes | Arquitectura de software, backend y pagos">
+<meta property="og:url" content="https://andresfunes.github.io/es/"><meta property="og:description" content="Hector Andrés Funes, ingeniero de software especializado en arquitectura backend y pagos. Java, Kotlin y plataformas de pagos en MercadoLibre, MercadoPago, dLocal y Crowder.">
+<link rel="icon" href="../favicon.ico"><link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://andresfunes.github.io/es/",
+  "inLanguage": "es",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://andresfunes.github.io/#andres",
+    "name": "Hector Andrés Funes",
+    "alternateName": "Andrés Funes",
+    "url": "https://andresfunes.github.io/",
+    "sameAs": [
+      "https://www.linkedin.com/in/andresfunes/",
+      "https://github.com/andresfunes"
+    ],
+    "jobTitle": "Ingeniero de software y líder técnico",
+    "knowsAbout": [
+      "Java",
+      "Kotlin",
+      "Spring Boot",
+      "Node.js",
+      "AWS",
+      "ISO 8583",
+      "Payment gateways",
+      "Distributed systems"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universidad Nacional de San Luis"
+    },
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Crowder"
+    }
+  }
+}</script>
+<link rel="stylesheet" href="../payment.css">
+<script defer src="../payment.js"></script>
+</head><body>
+<header><a class="logo" href="#top" aria-label="Andrés Funes">AF<span>.</span></a>
+<nav><a href="#work">Proyectos destacados</a><a href="#experience">Trayectoria</a><a href="#projects">Proyectos personales</a></nav>
+<div class="lang"><a lang="en" href="../index.html">EN</a> / <b>ES</b><button hidden id="theme" data-light="Activar modo claro" data-dark="Activar modo oscuro">
+<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
+<main id="top">
+<div class="hero"><div><div class="tag">Ingeniero de software y líder técnico</div>
+<h1>Andrés Funes<span>.</span></h1>
+<p class="intro">Diseño y desarrollo plataformas de pagos y servicios backend.</p>
+<p class="bio">Definí la arquitectura de la pasarela de MercadoPago y desarrollé servicios de localización en PedidosYa. Hoy soy líder técnico en Crowder.</p>
+<div class="links"><a href="https://www.linkedin.com/in/andresfunes/">Contactar por LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a></div><a class="pay-jump" href="#payments">Probar el simulador de pagos ↓</a></div>
+<img src="../system.svg" width="500" height="450" style="height:auto" alt=""></div>
+<section id="work"><h2>Proyectos destacados</h2><div class="grid">
+<article><div class="num">MercadoPago</div><h3>Una pasarela para Latinoamérica</h3><p>Definí la arquitectura y desarrollé con mi equipo la pasarela de MercadoLibre y MercadoPago. Integramos las principales tarjetas de la región y participé en las guardias de producción.</p></article>
+<article><div class="num">PedidosYa</div><h3>De 200 ms a menos de 2 ms</h3><p>¿En qué zonas de reparto cae una dirección? Desarrollé un servicio de punto en polígono que resolvía la consulta entre miles de áreas en menos de 2 ms. Con Elasticsearch llevaba 200 ms.</p></article>
+<article><div class="num">Crowder</div><h3>Pagos para venta de entradas</h3><p>Construí una pasarela con Kotlin y Spring Boot y completé la integración y homologación con Prisma/Payway sobre ISO 8583. Usé DynamoDB y AWS KMS.</p></article></div></section>
+<section id="payments" aria-labelledby="pay-title">
+<div class="tag">Demo interactiva</div>
+<h2 id="pay-title">Simulador de pagos</h2>
+<p>¿Qué pasa si el banco cobra pero la aplicación nunca recibe la respuesta? Probá una compra y seguí el movimiento del dinero. Los importes son ficticios y todo ocurre en tu navegador.</p>
+<noscript>Activá JavaScript para probar el simulador.</noscript>
+<form hidden autocomplete="off">
+<div class="pay-controls">
+<label>Importe de compra · USD
+<input inputmode="decimal" required maxlength="8" value="125,00"></label>
+<label>Escenario
+<select><option value="approve">Pago aprobado</option>
+<option value="decline">Fondos insuficientes</option>
+<option value="timeout">Respuesta perdida al cobrar</option></select></label>
+<button class="pay-compare" type="button" hidden>Comparar ambos reintentos</button>
+<button class="pay-main" type="submit"></button>
+<button class="pay-alt" type="button" hidden></button>
+</div>
+<div class="pay-bank">
+<div class="pay-head"><small>Estado del pago</small><button class="pay-reset" type="button">↺ Reiniciar</button></div>
+<div class="pay-sides" role="status" aria-atomic="true">
+<div><span>Banco</span><strong class="pay-ledger"></strong></div>
+<div><span>Pasarela</span><strong class="pay-status"></strong></div>
+</div>
+<p class="pay-hint"></p>
+<small>Saldos del banco</small>
+<div class="pay-values"><span>Reservado<output></output></span><span>Cobrado<output></output></span><span>Devuelto<output></output></span><span>Neto<output></output></span></div>
+<small>Movimientos · más reciente primero</small>
+<p class="pay-empty">Acá vas a ver tu primera solicitud.</p>
+<ol aria-live="polite"></ol>
+</div>
+<div class="pay-comparison" hidden></div>
+</form>
+<details><summary>¿Cómo se evita cobrar dos veces al reintentar?</summary>
+<p>Cada captura tiene una clave de idempotencia, por ejemplo cap_001. La demo guarda el resultado en memoria antes de responder. Si se pierde la respuesta, al repetir la misma solicitud con la misma clave se recupera el resultado guardado. Si el reintento llega sin clave, este banco simulado lo acepta como una nueva operación y cobra dos veces. Los importes muestran lo que registró el banco simulado, incluso cuando la aplicación sigue esperando. Reiniciar borra la simulación.</p></details>
+</section>
+<section id="experience"><h2>Trayectoria</h2>
+<div class="row"><small>2025 — Actualidad</small><div><h3>Crowder</h3>Líder técnico</div><p>Construí una pasarela de pagos, integré y homologué Prisma/Payway mediante ISO 8583 e implementé un mecanismo de prueba de trabajo para frenar la compra de entradas por bots.</p></div>
+<div class="row"><small>2022 — 2025</small><div><h3>Globant</h3>Ingeniero de software Java senior</div><p>Integré servicios de LATAM Airlines con SABRE, migré código de Java 11 a 17 y participé en guardias de producción.</p></div>
+<div class="row"><small>2022</small><div><h3>dLocal</h3>Referente técnico</div><p>Desarrollé la API de dLocal Go con Java y Spring Boot.</p></div>
+<div class="row"><small>2019 — 2022</small><div><h3>PedidosYa / Delivery Hero</h3>Ingeniero full stack senior</div><p>Desarrollé microservicios de localización y aplicaciones web. En Search construí un Feature Store que alimentaba la indexación, el filtrado y el ordenamiento con datos de BigQuery y un lago de datos.</p></div>
+<div class="row"><small>2018 — 2019</small><div><h3>Mahisoft</h3>Desarrollador senior</div><p>Trabajé en venta de viviendas e hipotecas durante el cambio de marca de Carrington a Vylla. Luego desarrollé servicios para un producto de préstamos pequeños.</p></div>
+<div class="row"><small>2007 — 2015</small><div><h3>MercadoLibre</h3>Ingeniero de software senior</div><p>Definí la arquitectura de la pasarela de pagos, migré páginas de PL/SQL a Java y desarrollé una red neuronal para moderar publicaciones.</p></div><div class="row"><small>Formación</small><div>Universidad Nacional de San Luis</div><p>Programador Superior en Ciencias de la Computación</p></div>
+</section>
+<section><h2>Herramientas y prácticas</h2><div class="row"><small>Backend</small><h3>Java · Kotlin · Node.js</h3><p>Diseño APIs y microservicios con Java, Kotlin, Spring Boot y Node.js. Trabajo con SQL, Redis y DynamoDB, y despliego servicios en AWS con Docker y GitHub Actions.</p></div><div class="row"><small>IA aplicada</small><h3>Claude · Codex · Copilot</h3><p>Uso Claude Code, Codex y GitHub Copilot para desarrollar software. Reviso y valido el código generado. En un juego web multijugador integré la API de OpenAI para generar comentarios sobre las partidas.</p></div></section>
+<section id="projects"><h2>Proyectos personales</h2>
+<div class="row"><small>Next.js · Supabase</small><h3>Teléfono Descompuesto</h3><div><p>En este juego multijugador, la salida de un jugador puede interrumpir una cadena de dibujos. Implementé el salto de jugadores ausentes sin alterar el orden de la cadena. PostgreSQL conserva el estado de la partida y el editor mantiene los trazos al cambiar el zoom.</p></div></div>
+<div class="row"><small>Java · JavaScript</small><h3><a href="https://github.com/andresfunes/ai">Red neuronal desde cero ↗</a></h3><div><p>Implementé una red neuronal en Java y la probé con XOR, un problema que no se resuelve con una sola frontera lineal. Probá esta versión en JavaScript con tres neuronas ocultas y compará las predicciones antes y después de entrenar.</p><div hidden id="xor"><strong>XOR en el navegador · JavaScript</strong>
+ <table><thead><tr><th>Entradas</th><th>Objetivo</th><th>Predicción</th></tr></thead><tbody><tr><td>0, 0</td><td>0</td><td><output></output></td></tr><tr><td>0, 1</td><td>1</td><td><output></output></td></tr><tr><td>1, 0</td><td>1</td><td><output></output></td></tr><tr><td>1, 1</td><td>0</td><td><output></output></td></tr></tbody></table>
+ <button data-reset="Reiniciar" data-train="Entrenar 5.000 épocas">Entrenar 5.000 épocas</button></div></div></div>
+<div class="row"><small>Cloudflare · D1</small><h3><a href="https://github.com/andresfunes/ivydonas">Ivy Donas ↗</a></h3><div><p>Separé los pedidos de prueba de los pagos reales de una tienda. El entorno de prueba tiene su propia base de datos y bloquea los cobros incluso si hay credenciales configuradas. GitHub Actions despliega la tienda en Cloudflare Workers.</p></div></div>
+<div class="row"><small>IndexedDB · JavaScript</small><h3>Seguimiento de postulaciones</h3><div><p>Desarrollé una aplicación que guarda notas y adjuntos en el navegador. Las actualizaciones del historial se aplican una sola vez para evitar duplicados y conservar las ediciones manuales al volver a abrir la aplicación.</p></div></div>
+</section></main>
+<footer><strong>Hector Andrés Funes</strong><a href="https://www.linkedin.com/in/andresfunes/">LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a><a href="#top">Volver arriba ↑</a></footer>
+</body></html>
