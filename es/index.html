@@ -50,6 +50,8 @@
 }</script>
 <link rel="stylesheet" href="../payment.css">
 <script defer src="../payment.js"></script>
+<link rel="stylesheet" href="../zones.css">
+<script defer src="../zones.js"></script>
 </head><body>
 <header><a class="logo" href="#top" aria-label="Andrés Funes">AF<span>.</span></a>
 <nav><a href="#work">Proyectos destacados</a><a href="#experience">Trayectoria</a><a href="#projects">Proyectos personales</a></nav>
@@ -64,7 +66,7 @@
 <img src="../system.svg" width="500" height="450" style="height:auto" alt=""></div>
 <section id="work"><h2>Proyectos destacados</h2><div class="grid">
 <article><div class="num">MercadoPago</div><h3>Una pasarela para Latinoamérica</h3><p>Definí la arquitectura y desarrollé con mi equipo la pasarela de MercadoLibre y MercadoPago. Integramos las principales tarjetas de la región y participé en las guardias de producción.</p></article>
-<article><div class="num">PedidosYa</div><h3>De 200 ms a menos de 2 ms</h3><p>¿En qué zonas de reparto cae una dirección? Desarrollé un servicio de punto en polígono que resolvía la consulta entre miles de áreas en menos de 2 ms. Con Elasticsearch llevaba 200 ms.</p></article>
+<article><div class="num">PedidosYa</div><h3>De 200 ms a 2 ms en promedio</h3><p>¿En qué zonas de reparto cae una dirección? Desarrollé un servicio de punto en polígono que resolvía la consulta entre miles de áreas en 2 ms de promedio. Con Elasticsearch promediaba 200 ms y los tiempos variaban mucho.</p><a class="pay-jump" href="#zones">Probar con zonas ficticias ↓</a></article>
 <article><div class="num">Crowder</div><h3>Pagos para venta de entradas</h3><p>Construí una pasarela con Kotlin y Spring Boot y completé la integración y homologación con Prisma/Payway sobre ISO 8583. Usé DynamoDB y AWS KMS.</p></article></div></section>
 <section id="payments" aria-labelledby="pay-title">
 <div class="tag">Demo interactiva</div>
@@ -100,6 +102,56 @@
 </form>
 <details><summary>¿Cómo se evita cobrar dos veces al reintentar?</summary>
 <p>Cada captura tiene una clave de idempotencia, por ejemplo cap_001. La demo guarda el resultado en memoria antes de responder. Si se pierde la respuesta, al repetir la misma solicitud con la misma clave se recupera el resultado guardado. Si el reintento llega sin clave, este banco simulado lo acepta como una nueva operación y cobra dos veces. Los importes muestran lo que registró el banco simulado, incluso cuando la aplicación sigue esperando. Reiniciar borra la simulación.</p></details>
+</section>
+<section id="zones">
+<div class="tag">PedidosYa · Zonas de reparto</div>
+<h2>De 200 ms a 2 ms por consulta</h2>
+<p>En PedidosYa desarrollé una búsqueda de punto en polígono en dos etapas. Primero, comparaba la dirección con los límites de cada zona (<i>bounding box</i>). Solo para las zonas candidatas calculaba las coordenadas baricéntricas y verificaba si la dirección quedaba dentro del polígono.</p>
+<div class="latency">
+<div class="latency-head"><small>Simulación · 10 consultas</small><b>99 % menos latencia media</b></div>
+<div class="latency-pair"><div class="latency-card"><h3>Elasticsearch</h3><strong>200 ms</strong> de promedio
+<div class="latency-chart"></div><div class="latency-values"></div></div><div class="latency-card"><h3>Punto en polígono en dos etapas</h3><strong>2 ms</strong> de promedio
+<div class="latency-chart"></div><div class="latency-values"></div></div></div>
+<div class="latency-actions"><button type="button" class="latency-run">Simular 10 consultas</button><span aria-live="polite"></span></div>
+<p>Los promedios corresponden al caso real. Los tiempos individuales son ejemplos ficticios para ilustrar la variación. Ambas gráficas usan la misma escala de 0 a 500 ms. La reproducción es 4 veces más lenta.</p>
+</div>
+<h3>¿Cuántas pruebas evita el filtro?</h3>
+<p>Ambas búsquedas usan los mismos 1.000 polígonos en memoria y la misma prueba baricéntrica. Solo cambia el filtro previo. Los tiempos en microsegundos se miden en tu navegador.</p>
+<p>Tocá un mapa o usá las flechas. En azul se ven los candidatos y en verde las zonas que contienen el punto.</p><div class="zone-flow"><div><b>1.000</b> rectángulos revisados</div><div><b class="remaining"></b> pruebas exactas</div><div><b class="found"></b> coincidencias</div></div><div class="zone-demo">
+<div class="zone-case">
+<h3>Recorrido completo</h3>
+<p>Aplica la prueba baricéntrica a los 1.000 polígonos.</p>
+<div class="zone-stats"><div>Pruebas exactas<strong class="count"></strong></div>
+<div>Tiempo por consulta<strong class="duration"></strong></div></div>
+<svg viewBox="0 0 720 400" tabindex="0" role="application" aria-label="Recorrido completo. Tocá un mapa o usá las flechas. En azul se ven los candidatos y en verde las zonas que contienen el punto.">
+<path class="all"/><path class="candidates"/><path class="matches"/><circle class="pin" r="8"/>
+</svg></div>
+<div class="zone-case">
+<h3>Filtro por bounding box</h3>
+<p>Revisa 1.000 rectángulos. Los que contienen el punto aparecen punteados.</p>
+<div class="zone-stats"><div>Pruebas exactas<strong class="count"></strong></div>
+<div>Tiempo por consulta<strong class="duration"></strong></div></div>
+<svg viewBox="0 0 720 400" tabindex="0" role="application" aria-label="Filtro por bounding box. Tocá un mapa o usá las flechas. En azul se ven los candidatos y en verde las zonas que contienen el punto.">
+<path class="all"/><path class="candidates"/><path class="matches"/><path class="boxes"/><circle class="pin" r="8"/>
+</svg></div>
+</div>
+<div class="zone-summary"><p role="status"></p><button type="button">Probar otro punto</button></div>
+<p>El filtro por <i>bounding box</i> evita el <b class="saved"></b> de las pruebas exactas frente al recorrido completo. Una dirección puede estar dentro del rectángulo y fuera de la zona.</p>
+<p>Los tiempos son promedios de consultas repetidas en tu navegador. Excluyen la preparación de los datos y el dibujo de los mapas.</p>
+<div id="triangles">
+<small>Zona 1 · Vista ampliada</small>
+<h3>Del hexágono a cuatro triángulos</h3>
+<p>Desde V0, el primer vértice, trazamos diagonales a V2, V3 y V4. Así dividimos este hexágono convexo en cuatro triángulos. Arrastrá el punto naranja o movelo con las flechas.</p>
+<div class="geo-body">
+<div><svg viewBox="0 0 480 360" tabindex="0" role="application" aria-label="Mové el punto con las flechas"></svg>
+<div class="geo-presets"><button type="button">Dentro</button><button type="button">En la diagonal</button><button type="button">Fuera</button></div>
+</div>
+<div><div class="verdict" role="status"></div>
+<p>Elegí una fila para explorar un triángulo. Sus tres coordenadas baricéntricas son los pesos de los vértices y suman 1 antes del redondeo.</p>
+<div class="weights"></div>
+<p class="reason" aria-live="polite"></p></div></div>
+<p>El punto pertenece al polígono si al menos un triángulo tiene los tres pesos mayores o iguales a cero. Los bordes también cuentan.</p>
+</div>
 </section>
 <section id="experience"><h2>Trayectoria</h2>
 <div class="row"><small>2025 — Actualidad</small><div><h3>Crowder</h3>Líder técnico</div><p>Construí una pasarela de pagos, integré y homologué Prisma/Payway mediante ISO 8583 e implementé un mecanismo de prueba de trabajo para frenar la compra de entradas por bots.</p></div>
