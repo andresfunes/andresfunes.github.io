@@ -52,6 +52,9 @@
 <script defer src="../payment.js"></script>
 <link rel="stylesheet" href="../zones.css">
 <script defer src="../zones.js"></script>
+<link rel="stylesheet" href="../ticket.css">
+<script defer src="../ticket-work.js"></script>
+<script defer src="../ticket.js"></script>
 </head><body>
 <header><a class="logo" href="#top" aria-label="Andrés Funes">AF<span>.</span></a>
 <nav><a href="#work">Proyectos destacados</a><a href="#experience">Trayectoria</a><a href="#projects">Proyectos personales</a></nav>
@@ -67,7 +70,7 @@
 <section id="work"><h2>Proyectos destacados</h2><div class="grid">
 <article><div class="num">MercadoPago</div><h3>Una pasarela para Latinoamérica</h3><p>Definí la arquitectura y desarrollé con mi equipo la pasarela de MercadoLibre y MercadoPago. Integramos las principales tarjetas de la región y participé en las guardias de producción.</p></article>
 <article><div class="num">PedidosYa</div><h3>De 200 ms a 2 ms en promedio</h3><p>¿En qué zonas de reparto cae una dirección? Desarrollé un servicio de punto en polígono que resolvía la consulta entre miles de áreas en 2 ms de promedio. Con Elasticsearch promediaba 200 ms y los tiempos variaban mucho.</p><a class="pay-jump" href="#zones">Probar con zonas ficticias ↓</a></article>
-<article><div class="num">Crowder</div><h3>Pagos para venta de entradas</h3><p>Construí una pasarela con Kotlin y Spring Boot y completé la integración y homologación con Prisma/Payway sobre ISO 8583. Usé DynamoDB y AWS KMS.</p></article></div></section>
+<article><div class="num">Crowder</div><h3>Pagos para venta de entradas</h3><p>Construí una pasarela con Kotlin y Spring Boot y completé la integración y homologación con Prisma/Payway sobre ISO 8583. Usé DynamoDB y AWS KMS.</p><a class="pay-jump" href="#pow">Probar el desafío de entradas ↓</a></article></div></section>
 <section id="payments" aria-labelledby="pay-title">
 <div class="tag">Demo interactiva</div>
 <h2 id="pay-title">Simulador de pagos</h2>
@@ -153,6 +156,47 @@
 <p>El punto pertenece al polígono si al menos un triángulo tiene los tres pesos mayores o iguales a cero. Los bordes también cuentan.</p>
 </div>
 </section>
+<section id="pow">
+<div class="tag">Proof of Work · Venta de entradas</div>
+<h2>¿Cuándo deja de ser rentable la reventa automatizada?</h2>
+<p>Un bot puede resolver el mismo desafío que una persona. La diferencia es cuántas veces tiene que pagar ese costo de cómputo. Probá una reserva y explorá cuándo deja de ser rentable la reventa.</p>
+<div class="pow-live">
+<div class="pow-pass"><small>01 / Una reserva</small>
+<h3>Entrada general</h3>
+<label>Dificultad<select data-pow="bits">
+<option value="20">Baja · 20 bits</option><option value="24" selected>Media · 24 bits</option><option value="27">Alta · 27 bits</option></select></label>
+<button data-pow="run" type="button">Solicitar entrada</button>
+<button data-pow="again" type="button" disabled>Reutilizar prueba</button>
+</div>
+<div class="pow-receipt">
+<small>Desafío · <span data-pow="seed"></span></small>
+<p role="status" data-pow="status"></p>
+<div class="pow-stats"><div>Intentos del cliente<b data-pow="checks">—</b></div><div>Tiempo de búsqueda<b data-pow="time">—</b></div><div>Cálculos del verificador<b data-pow="verify">—</b></div><div>Intentos esperados<b data-pow="expected">—</b></div></div>
+<p>Tu navegador busca un número válido. El servidor simulado lo comprueba una vez y marca el desafío como usado. El tiempo de búsqueda varía incluso con la misma dificultad.</p>
+</div></div>
+<div class="pow-model">
+<div><small>02 / Escenario de reventa</small>
+<h3>Ajustá los supuestos</h3>
+<label>Solicitudes de reserva <output data-pow="volumeValue"></output><input type="range" data-pow="volume" min="1000" max="1000000" step="1000" value="100000"></label>
+<label>Millones de pruebas/s por unidad <output data-pow="rateValue"></output><input type="range" data-pow="rate" min="1" max="200" step="1" value="20"></label>
+<label>USD por hora de cómputo <output data-pow="priceValue"></output><input type="range" data-pow="price" min="0.05" max="5" step="0.05" value="1"></label>
+<label>Entradas revendidas <output data-pow="winsValue"></output><input type="range" data-pow="wins" min="0" max="100" step="1" value="1"></label>
+<label>Margen en USD por entrada <output data-pow="marginValue"></output><input type="range" data-pow="margin" min="1" max="200" step="1" value="20"></label>
+</div>
+<div class="pow-balance"><small>Resultado estimado</small>
+<div class="pow-stats"><div>Por solicitud<b data-pow="seconds">—</b></div><div>Cómputo acumulado<b data-pow="hours">—</b></div></div>
+<div class="pow-item">Margen sin PoW <b data-pow="before"></b></div>
+<div class="pow-bar"><i data-pow="bar1"></i></div>
+<div class="pow-item">Costo adicional de cómputo <b data-pow="cost"></b></div>
+<div class="pow-bar"><i data-pow="bar2"></i></div>
+<div class="pow-item">Margen con PoW <strong data-pow="after"></strong></div>
+<p data-pow="analysis"></p>
+</div></div>
+<details><summary>Cómo funcionan el desafío y el cálculo de costos</summary>
+<p>Cada intento genera un valor de 32 bits a partir del desafío y un número candidato. Los primeros d bits deben ser cero. Si los valores son uniformes e independientes, el trabajo esperado es de 2ᵈ intentos. La demo usa una función no criptográfica y se detiene a los ocho segundos o al alcanzar 2³⁰ intentos.</p>
+<p>El modelo multiplica las solicitudes por los intentos esperados, divide por las pruebas por segundo y convierte el resultado en horas facturables. Trabajar en paralelo puede reducir la espera. El costo depende del rendimiento y del precio. Los valores son hipotéticos e independientes de tu dispositivo. Se supone que cada solicitud completa su propio desafío. No se envían solicitudes masivas.</p>
+<p>Esta demo funciona en el navegador. En producción, el servidor debe controlar la caducidad y el uso único de cada desafío, vincularlo a la sesión y la operación y limitar la frecuencia de solicitudes. Una dificultad alta también penaliza a compradores con dispositivos lentos.</p>
+</details></section>
 <section id="experience"><h2>Trayectoria</h2>
 <div class="row"><small>2025 — Actualidad</small><div><h3>Crowder</h3>Líder técnico</div><p>Construí una pasarela de pagos, integré y homologué Prisma/Payway mediante ISO 8583 e implementé un mecanismo de prueba de trabajo para frenar la compra de entradas por bots.</p></div>
 <div class="row"><small>2022 — 2025</small><div><h3>Globant</h3>Ingeniero de software Java senior</div><p>Integré servicios de LATAM Airlines con SABRE, migré código de Java 11 a 17 y participé en guardias de producción.</p></div>

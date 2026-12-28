@@ -52,6 +52,9 @@
 <script defer src="./payment.js"></script>
 <link rel="stylesheet" href="./zones.css">
 <script defer src="./zones.js"></script>
+<link rel="stylesheet" href="./ticket.css">
+<script defer src="./ticket-work.js"></script>
+<script defer src="./ticket.js"></script>
 </head><body>
 <header><a class="logo" href="#top" aria-label="Andrés Funes">AF<span>.</span></a>
 <nav><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#projects">Personal projects</a></nav>
@@ -67,7 +70,7 @@
 <section id="work"><h2>Selected work</h2><div class="grid">
 <article><div class="num">MercadoPago</div><h3>A gateway for Latin America</h3><p>I designed the architecture and built the gateway with my team. It connected MercadoLibre and MercadoPago to major card networks across the region. I also supported it on call.</p></article>
 <article><div class="num">PedidosYa</div><h3>From 200 ms to 2 ms on average</h3><p>Which delivery areas contain a given address? I built a point-in-polygon service that answered that question across thousands of areas in 2 ms on average. Elasticsearch lookups previously averaged 200 ms with high variability.</p><a class="pay-jump" href="#zones">Try simulated zones ↓</a></article>
-<article><div class="num">Crowder</div><h3>Card payments for ticketing</h3><p>I built a gateway in Kotlin and Spring Boot, then worked through ISO 8583 integration and certification with Prisma/Payway. The stack included DynamoDB and AWS KMS.</p></article></div></section>
+<article><div class="num">Crowder</div><h3>Card payments for ticketing</h3><p>I built a gateway in Kotlin and Spring Boot, then worked through ISO 8583 integration and certification with Prisma/Payway. The stack included DynamoDB and AWS KMS.</p><a class="pay-jump" href="#pow">Try the ticket challenge ↓</a></article></div></section>
 <section id="payments" aria-labelledby="pay-title">
 <div class="tag">Interactive demo</div>
 <h2 id="pay-title">Payment simulator</h2>
@@ -153,6 +156,47 @@
 <p>The point belongs to the polygon if at least one triangle has three nonnegative weights. This includes points on the boundary.</p>
 </div>
 </section>
+<section id="pow">
+<div class="tag">Proof of Work · Ticketing</div>
+<h2>When does automated ticket resale stop paying off?</h2>
+<p>A bot can solve the same challenge as a buyer. The difference is how many times it has to pay the computational cost. Try one reservation, then explore when resale stops paying off.</p>
+<div class="pow-live">
+<div class="pow-pass"><small>01 / Single reservation</small>
+<h3>General admission</h3>
+<label>Difficulty<select data-pow="bits">
+<option value="20">Low · 20 bits</option><option value="24" selected>Medium · 24 bits</option><option value="27">High · 27 bits</option></select></label>
+<button data-pow="run" type="button">Request a ticket</button>
+<button data-pow="again" type="button" disabled>Reuse proof</button>
+</div>
+<div class="pow-receipt">
+<small>Challenge · <span data-pow="seed"></span></small>
+<p role="status" data-pow="status"></p>
+<div class="pow-stats"><div>Client attempts<b data-pow="checks">—</b></div><div>Search time<b data-pow="time">—</b></div><div>Verifier checks<b data-pow="verify">—</b></div><div>Expected attempts<b data-pow="expected">—</b></div></div>
+<p>Your browser searches for a valid number. The simulated server checks it once and marks the challenge as used. Search time varies, even at the same difficulty.</p>
+</div></div>
+<div class="pow-model">
+<div><small>02 / Resale scenario</small>
+<h3>Change the assumptions</h3>
+<label>Reservation attempts <output data-pow="volumeValue"></output><input type="range" data-pow="volume" min="1000" max="1000000" step="1000" value="100000"></label>
+<label>Million trials/s per unit <output data-pow="rateValue"></output><input type="range" data-pow="rate" min="1" max="200" step="1" value="20"></label>
+<label>USD per compute unit-hour <output data-pow="priceValue"></output><input type="range" data-pow="price" min="0.05" max="5" step="0.05" value="1"></label>
+<label>Tickets resold <output data-pow="winsValue"></output><input type="range" data-pow="wins" min="0" max="100" step="1" value="1"></label>
+<label>USD margin per ticket <output data-pow="marginValue"></output><input type="range" data-pow="margin" min="1" max="200" step="1" value="20"></label>
+</div>
+<div class="pow-balance"><small>Estimated outcome</small>
+<div class="pow-stats"><div>Per request<b data-pow="seconds">—</b></div><div>Total compute<b data-pow="hours">—</b></div></div>
+<div class="pow-item">Margin without PoW <b data-pow="before"></b></div>
+<div class="pow-bar"><i data-pow="bar1"></i></div>
+<div class="pow-item">Added compute cost <b data-pow="cost"></b></div>
+<div class="pow-bar"><i data-pow="bar2"></i></div>
+<div class="pow-item">Margin after PoW <strong data-pow="after"></strong></div>
+<p data-pow="analysis"></p>
+</div></div>
+<details><summary>How the challenge and cost model work</summary>
+<p>Each attempt generates a 32-bit score from the challenge and a candidate number. The first d bits must be zero. Assuming uniform independent scores, the expected work is 2ᵈ trials. The demo uses a non-cryptographic sampler and stops after eight seconds or 2³⁰ trials.</p>
+<p>The model multiplies requests by expected trials, divides by trials per second and converts seconds to billable hours. Parallel workers can finish sooner. Total cost depends on throughput and price. These are hypothetical inputs, independent of your device. Every request is assumed to complete its own challenge. No bulk requests are sent.</p>
+<p>This browser-only demo illustrates the trade-off. A real service needs server-side enforcement with expiring, single-use challenges bound to the session and operation, plus rate limits. Higher difficulty also penalizes buyers on slower devices.</p>
+</details></section>
 <section id="experience"><h2>Experience</h2>
 <div class="row"><small>2025 — Present</small><div><h3>Crowder</h3>Technical Lead</div><p>Built a payment gateway and integrated it with Prisma/Payway over ISO 8583, including certification. Developed a proof-of-work mechanism to deter bots buying tickets.</p></div>
 <div class="row"><small>2022 — 2025</small><div><h3>Globant</h3>Senior Java Software Engineer</div><p>Integrated LATAM Airlines services with SABRE, migrated code from Java 11 to 17 and provided on-call support.</p></div>
