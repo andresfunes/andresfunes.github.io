@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de Proof of Work para venta de entradas | Andrés Funes</title>
+<meta name="description" content="Simulá una reserva, verificá la prueba y explorá cómo la dificultad, el margen de reventa y el volumen de intentos afectan la rentabilidad de los bots.">
+<link rel="canonical" href="https://andresfunes.github.io/es/projects/proof-of-work/">
+<link rel="alternate" hreflang="en" href="https://andresfunes.github.io/projects/proof-of-work/">
+<link rel="alternate" hreflang="es" href="https://andresfunes.github.io/es/projects/proof-of-work/">
+<link rel="alternate" hreflang="x-default" href="https://andresfunes.github.io/projects/proof-of-work/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulador de Proof of Work para venta de entradas | Andrés Funes">
+<meta property="og:url" content="https://andresfunes.github.io/es/projects/proof-of-work/">
+<meta property="og:description" content="Simulá una reserva, verificá la prueba y explorá cómo la dificultad, el margen de reventa y el volumen de intentos afectan la rentabilidad de los bots.">
+<link rel="icon" href="/favicon.ico">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/ticket.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Proof of Work para venta de entradas",
+  "url": "https://andresfunes.github.io/es/projects/proof-of-work/",
+  "inLanguage": "es",
+  "description": "Simulá una reserva, verificá la prueba y explorá cómo la dificultad, el margen de reventa y el volumen de intentos afectan la rentabilidad de los bots.",
+  "author": {
+    "@type": "Person",
+    "name": "Hector Andrés Funes",
+    "url": "https://andresfunes.github.io/es/"
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "name": "Proof of Work para venta de entradas",
+    "url": "https://andresfunes.github.io/es/projects/proof-of-work/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript",
+    "inLanguage": "es",
+    "description": "Simulá una reserva, verificá la prueba y explorá cómo la dificultad, el margen de reventa y el volumen de intentos afectan la rentabilidad de los bots."
+  }
+}</script>
+<script defer src="/ticket-work.js"></script>
+<script defer src="/ticket.js"></script>
+</head><body>
+<header><a class="logo" href="/es/#top" aria-label="Andrés Funes">AF<span>.</span></a>
+<nav><a href="/es/#work">Proyectos destacados</a><a href="/es/#experience">Trayectoria</a><a href="/es/#projects">Proyectos personales</a></nav>
+<div class="lang"><a lang="en" href="/projects/proof-of-work/">EN</a> / <b>ES</b><button hidden id="theme" data-light="Activar modo claro" data-dark="Activar modo oscuro">
+<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
+<main id="top" class="case">
+<a class="pay-jump" href="/es/#work">← Andrés Funes · Proyectos destacados</a>
+<section id="pow">
+<div class="tag">Proof of Work · Venta de entradas</div>
+<h1>Proof of Work para venta de entradas</h1>
+<p>Un bot puede resolver el mismo desafío que una persona. La diferencia es cuántas veces tiene que pagar ese costo de cómputo. Probá una reserva y explorá cuándo deja de ser rentable la reventa.</p>
+<div class="pow-live">
+<div class="pow-pass"><small>01 / Una reserva</small>
+<h3>Entrada general</h3>
+<label>Dificultad<select data-pow="bits">
+<option value="20">Baja · 20 bits</option><option value="24" selected>Media · 24 bits</option><option value="27">Alta · 27 bits</option></select></label>
+<button data-pow="run" type="button">Solicitar entrada</button>
+<button data-pow="again" type="button" disabled>Reutilizar prueba</button>
+</div>
+<div class="pow-receipt">
+<small>Desafío · <span data-pow="seed"></span></small>
+<p role="status" data-pow="status"></p>
+<div class="pow-stats"><div>Intentos del cliente<b data-pow="checks">—</b></div><div>Tiempo de búsqueda<b data-pow="time">—</b></div><div>Cálculos del verificador<b data-pow="verify">—</b></div><div>Intentos esperados<b data-pow="expected">—</b></div></div>
+<p>Tu navegador busca un número válido. El servidor simulado lo comprueba una vez y marca el desafío como usado. El tiempo de búsqueda varía incluso con la misma dificultad.</p>
+</div></div>
+<div class="pow-model">
+<div><small>02 / Escenario de reventa</small>
+<h3>Ajustá los supuestos</h3>
+<label>Solicitudes de reserva <output data-pow="volumeValue"></output><input type="range" data-pow="volume" min="1000" max="1000000" step="1000" value="100000"></label>
+<label>Millones de pruebas/s por unidad <output data-pow="rateValue"></output><input type="range" data-pow="rate" min="1" max="200" step="1" value="20"></label>
+<label>USD por hora de cómputo <output data-pow="priceValue"></output><input type="range" data-pow="price" min="0.05" max="5" step="0.05" value="1"></label>
+<label>Entradas revendidas <output data-pow="winsValue"></output><input type="range" data-pow="wins" min="0" max="100" step="1" value="1"></label>
+<label>Margen en USD por entrada <output data-pow="marginValue"></output><input type="range" data-pow="margin" min="1" max="200" step="1" value="20"></label>
+</div>
+<div class="pow-balance"><small>Resultado estimado</small>
+<div class="pow-stats"><div>Por solicitud<b data-pow="seconds">—</b></div><div>Cómputo acumulado<b data-pow="hours">—</b></div></div>
+<div class="pow-item">Margen sin PoW <b data-pow="before"></b></div>
+<div class="pow-bar"><i data-pow="bar1"></i></div>
+<div class="pow-item">Costo adicional de cómputo <b data-pow="cost"></b></div>
+<div class="pow-bar"><i data-pow="bar2"></i></div>
+<div class="pow-item">Margen con PoW <strong data-pow="after"></strong></div>
+<p data-pow="analysis"></p>
+</div></div>
+<details><summary>Cómo funcionan el desafío y el cálculo de costos</summary>
+<p>Cada intento genera un valor de 32 bits a partir del desafío y un número candidato. Los primeros d bits deben ser cero. Si los valores son uniformes e independientes, el trabajo esperado es de 2ᵈ intentos. La demo usa una función no criptográfica y se detiene a los ocho segundos o al alcanzar 2³⁰ intentos.</p>
+<p>El modelo multiplica las solicitudes por los intentos esperados, divide por las pruebas por segundo y convierte el resultado en horas facturables. Trabajar en paralelo puede reducir la espera. El costo depende del rendimiento y del precio. Los valores son hipotéticos e independientes de tu dispositivo. Se supone que cada solicitud completa su propio desafío. No se envían solicitudes masivas.</p>
+<p>Esta demo funciona en el navegador. En producción, el servidor debe controlar la caducidad y el uso único de cada desafío, vincularlo a la sesión y la operación y limitar la frecuencia de solicitudes. Una dificultad alta también penaliza a compradores con dispositivos lentos.</p>
+</details></section>
+<section class="notes">
+<h2>¿Cuánto le cuesta a un bot cada reserva?</h2>
+<p>Cada bit adicional duplica la cantidad esperada de intentos. El servidor simulado comprueba una sola respuesta y rechaza su reutilización. Compará el costo de resolver muchos desafíos con la ganancia esperada por entrada.</p>
+<p>La dificultad también afecta a compradores con dispositivos lentos. El navegador usa una función simplificada con fines didácticos. Los costos dependen de los valores que elijas y la reventa podría seguir siendo rentable.</p>
+</section>
+<section><h2>Otros simuladores</h2>
+<div class="links"><a href="/es/projects/payment-gateway/">Reintentos e idempotencia en pagos →</a><a href="/es/projects/geospatial-search/">Búsqueda de punto en polígono →</a></div></section>
+</main>
+<footer><strong>Hector Andrés Funes</strong><a href="https://www.linkedin.com/in/andresfunes/">LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a><a href="#top">Volver arriba ↑</a></footer>
+</body></html>

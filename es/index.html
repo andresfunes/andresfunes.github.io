@@ -48,13 +48,7 @@
     }
   }
 }</script>
-<link rel="stylesheet" href="../payment.css">
-<script defer src="../payment.js"></script>
-<link rel="stylesheet" href="../zones.css">
-<script defer src="../zones.js"></script>
-<link rel="stylesheet" href="../ticket.css">
-<script defer src="../ticket-work.js"></script>
-<script defer src="../ticket.js"></script>
+<script defer src="../legacy-links.js"></script>
 </head><body>
 <header><a class="logo" href="#top" aria-label="Andrés Funes">AF<span>.</span></a>
 <nav><a href="#work">Proyectos destacados</a><a href="#experience">Trayectoria</a><a href="#projects">Proyectos personales</a></nav>
@@ -65,138 +59,12 @@
 <h1>Andrés Funes<span>.</span></h1>
 <p class="intro">Diseño y desarrollo plataformas de pagos y servicios backend.</p>
 <p class="bio">Definí la arquitectura de la pasarela de MercadoPago y desarrollé servicios de localización en PedidosYa. Hoy soy líder técnico en Crowder.</p>
-<div class="links"><a href="https://www.linkedin.com/in/andresfunes/">Contactar por LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a></div><a class="pay-jump" href="#payments">Probar el simulador de pagos ↓</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/andresfunes/">Contactar por LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a></div><a class="pay-jump" href="/es/projects/payment-gateway/">Probar el simulador de pagos →</a></div>
 <img src="../system.svg" width="500" height="450" style="height:auto" alt=""></div>
 <section id="work"><h2>Proyectos destacados</h2><div class="grid">
-<article><div class="num">MercadoPago</div><h3>Una pasarela para Latinoamérica</h3><p>Definí la arquitectura y desarrollé con mi equipo la pasarela de MercadoLibre y MercadoPago. Integramos las principales tarjetas de la región y participé en las guardias de producción.</p></article>
-<article><div class="num">PedidosYa</div><h3>De 200 ms a 2 ms en promedio</h3><p>¿En qué zonas de reparto cae una dirección? Desarrollé un servicio de punto en polígono que resolvía la consulta entre miles de áreas en 2 ms de promedio. Con Elasticsearch promediaba 200 ms y los tiempos variaban mucho.</p><a class="pay-jump" href="#zones">Probar con zonas ficticias ↓</a></article>
-<article><div class="num">Crowder</div><h3>Pagos para venta de entradas</h3><p>Construí una pasarela con Kotlin y Spring Boot y completé la integración y homologación con Prisma/Payway sobre ISO 8583. Usé DynamoDB y AWS KMS.</p><a class="pay-jump" href="#pow">Probar el desafío de entradas ↓</a></article></div></section>
-<section id="payments" aria-labelledby="pay-title">
-<div class="tag">Demo interactiva</div>
-<h2 id="pay-title">Simulador de pagos</h2>
-<p>¿Qué pasa si el banco cobra pero la aplicación nunca recibe la respuesta? Probá una compra y seguí el movimiento del dinero. Los importes son ficticios y todo ocurre en tu navegador.</p>
-<noscript>Activá JavaScript para probar el simulador.</noscript>
-<form hidden autocomplete="off">
-<div class="pay-controls">
-<label>Importe de compra · USD
-<input inputmode="decimal" required maxlength="8" value="125,00"></label>
-<label>Escenario
-<select><option value="approve">Pago aprobado</option>
-<option value="decline">Fondos insuficientes</option>
-<option value="timeout">Respuesta perdida al cobrar</option></select></label>
-<button class="pay-compare" type="button" hidden>Comparar ambos reintentos</button>
-<button class="pay-main" type="submit"></button>
-<button class="pay-alt" type="button" hidden></button>
-</div>
-<div class="pay-bank">
-<div class="pay-head"><small>Estado del pago</small><button class="pay-reset" type="button">↺ Reiniciar</button></div>
-<div class="pay-sides" role="status" aria-atomic="true">
-<div><span>Banco</span><strong class="pay-ledger"></strong></div>
-<div><span>Pasarela</span><strong class="pay-status"></strong></div>
-</div>
-<p class="pay-hint"></p>
-<small>Saldos del banco</small>
-<div class="pay-values"><span>Reservado<output></output></span><span>Cobrado<output></output></span><span>Devuelto<output></output></span><span>Neto<output></output></span></div>
-<small>Movimientos · más reciente primero</small>
-<p class="pay-empty">Acá vas a ver tu primera solicitud.</p>
-<ol aria-live="polite"></ol>
-</div>
-<div class="pay-comparison" hidden></div>
-</form>
-<details><summary>¿Cómo se evita cobrar dos veces al reintentar?</summary>
-<p>Cada captura tiene una clave de idempotencia, por ejemplo cap_001. La demo guarda el resultado en memoria antes de responder. Si se pierde la respuesta, al repetir la misma solicitud con la misma clave se recupera el resultado guardado. Si el reintento llega sin clave, este banco simulado lo acepta como una nueva operación y cobra dos veces. Los importes muestran lo que registró el banco simulado, incluso cuando la aplicación sigue esperando. Reiniciar borra la simulación.</p></details>
-</section>
-<section id="zones">
-<div class="tag">PedidosYa · Zonas de reparto</div>
-<h2>De 200 ms a 2 ms por consulta</h2>
-<p>En PedidosYa desarrollé una búsqueda de punto en polígono en dos etapas. Primero, comparaba la dirección con los límites de cada zona (<i>bounding box</i>). Solo para las zonas candidatas calculaba las coordenadas baricéntricas y verificaba si la dirección quedaba dentro del polígono.</p>
-<div class="latency">
-<div class="latency-head"><small>Simulación · 10 consultas</small><b>99 % menos latencia media</b></div>
-<div class="latency-pair"><div class="latency-card"><h3>Elasticsearch</h3><strong>200 ms</strong> de promedio
-<div class="latency-chart"></div><div class="latency-values"></div></div><div class="latency-card"><h3>Punto en polígono en dos etapas</h3><strong>2 ms</strong> de promedio
-<div class="latency-chart"></div><div class="latency-values"></div></div></div>
-<div class="latency-actions"><button type="button" class="latency-run">Simular 10 consultas</button><span aria-live="polite"></span></div>
-<p>Los promedios corresponden al caso real. Los tiempos individuales son ejemplos ficticios para ilustrar la variación. Ambas gráficas usan la misma escala de 0 a 500 ms. La reproducción es 4 veces más lenta.</p>
-</div>
-<h3>¿Cuántas pruebas evita el filtro?</h3>
-<p>Ambas búsquedas usan los mismos 1.000 polígonos en memoria y la misma prueba baricéntrica. Solo cambia el filtro previo. Los tiempos en microsegundos se miden en tu navegador.</p>
-<p>Tocá un mapa o usá las flechas. En azul se ven los candidatos y en verde las zonas que contienen el punto.</p><div class="zone-flow"><div><b>1.000</b> rectángulos revisados</div><div><b class="remaining"></b> pruebas exactas</div><div><b class="found"></b> coincidencias</div></div><div class="zone-demo">
-<div class="zone-case">
-<h3>Recorrido completo</h3>
-<p>Aplica la prueba baricéntrica a los 1.000 polígonos.</p>
-<div class="zone-stats"><div>Pruebas exactas<strong class="count"></strong></div>
-<div>Tiempo por consulta<strong class="duration"></strong></div></div>
-<svg viewBox="0 0 720 400" tabindex="0" role="application" aria-label="Recorrido completo. Tocá un mapa o usá las flechas. En azul se ven los candidatos y en verde las zonas que contienen el punto.">
-<path class="all"/><path class="candidates"/><path class="matches"/><circle class="pin" r="8"/>
-</svg></div>
-<div class="zone-case">
-<h3>Filtro por bounding box</h3>
-<p>Revisa 1.000 rectángulos. Los que contienen el punto aparecen punteados.</p>
-<div class="zone-stats"><div>Pruebas exactas<strong class="count"></strong></div>
-<div>Tiempo por consulta<strong class="duration"></strong></div></div>
-<svg viewBox="0 0 720 400" tabindex="0" role="application" aria-label="Filtro por bounding box. Tocá un mapa o usá las flechas. En azul se ven los candidatos y en verde las zonas que contienen el punto.">
-<path class="all"/><path class="candidates"/><path class="matches"/><path class="boxes"/><circle class="pin" r="8"/>
-</svg></div>
-</div>
-<div class="zone-summary"><p role="status"></p><button type="button">Probar otro punto</button></div>
-<p>El filtro por <i>bounding box</i> evita el <b class="saved"></b> de las pruebas exactas frente al recorrido completo. Una dirección puede estar dentro del rectángulo y fuera de la zona.</p>
-<p>Los tiempos son promedios de consultas repetidas en tu navegador. Excluyen la preparación de los datos y el dibujo de los mapas.</p>
-<div id="triangles">
-<small>Zona 1 · Vista ampliada</small>
-<h3>Del hexágono a cuatro triángulos</h3>
-<p>Desde V0, el primer vértice, trazamos diagonales a V2, V3 y V4. Así dividimos este hexágono convexo en cuatro triángulos. Arrastrá el punto naranja o movelo con las flechas.</p>
-<div class="geo-body">
-<div><svg viewBox="0 0 480 360" tabindex="0" role="application" aria-label="Mové el punto con las flechas"></svg>
-<div class="geo-presets"><button type="button">Dentro</button><button type="button">En la diagonal</button><button type="button">Fuera</button></div>
-</div>
-<div><div class="verdict" role="status"></div>
-<p>Elegí una fila para explorar un triángulo. Sus tres coordenadas baricéntricas son los pesos de los vértices y suman 1 antes del redondeo.</p>
-<div class="weights"></div>
-<p class="reason" aria-live="polite"></p></div></div>
-<p>El punto pertenece al polígono si al menos un triángulo tiene los tres pesos mayores o iguales a cero. Los bordes también cuentan.</p>
-</div>
-</section>
-<section id="pow">
-<div class="tag">Proof of Work · Venta de entradas</div>
-<h2>¿Cuándo deja de ser rentable la reventa automatizada?</h2>
-<p>Un bot puede resolver el mismo desafío que una persona. La diferencia es cuántas veces tiene que pagar ese costo de cómputo. Probá una reserva y explorá cuándo deja de ser rentable la reventa.</p>
-<div class="pow-live">
-<div class="pow-pass"><small>01 / Una reserva</small>
-<h3>Entrada general</h3>
-<label>Dificultad<select data-pow="bits">
-<option value="20">Baja · 20 bits</option><option value="24" selected>Media · 24 bits</option><option value="27">Alta · 27 bits</option></select></label>
-<button data-pow="run" type="button">Solicitar entrada</button>
-<button data-pow="again" type="button" disabled>Reutilizar prueba</button>
-</div>
-<div class="pow-receipt">
-<small>Desafío · <span data-pow="seed"></span></small>
-<p role="status" data-pow="status"></p>
-<div class="pow-stats"><div>Intentos del cliente<b data-pow="checks">—</b></div><div>Tiempo de búsqueda<b data-pow="time">—</b></div><div>Cálculos del verificador<b data-pow="verify">—</b></div><div>Intentos esperados<b data-pow="expected">—</b></div></div>
-<p>Tu navegador busca un número válido. El servidor simulado lo comprueba una vez y marca el desafío como usado. El tiempo de búsqueda varía incluso con la misma dificultad.</p>
-</div></div>
-<div class="pow-model">
-<div><small>02 / Escenario de reventa</small>
-<h3>Ajustá los supuestos</h3>
-<label>Solicitudes de reserva <output data-pow="volumeValue"></output><input type="range" data-pow="volume" min="1000" max="1000000" step="1000" value="100000"></label>
-<label>Millones de pruebas/s por unidad <output data-pow="rateValue"></output><input type="range" data-pow="rate" min="1" max="200" step="1" value="20"></label>
-<label>USD por hora de cómputo <output data-pow="priceValue"></output><input type="range" data-pow="price" min="0.05" max="5" step="0.05" value="1"></label>
-<label>Entradas revendidas <output data-pow="winsValue"></output><input type="range" data-pow="wins" min="0" max="100" step="1" value="1"></label>
-<label>Margen en USD por entrada <output data-pow="marginValue"></output><input type="range" data-pow="margin" min="1" max="200" step="1" value="20"></label>
-</div>
-<div class="pow-balance"><small>Resultado estimado</small>
-<div class="pow-stats"><div>Por solicitud<b data-pow="seconds">—</b></div><div>Cómputo acumulado<b data-pow="hours">—</b></div></div>
-<div class="pow-item">Margen sin PoW <b data-pow="before"></b></div>
-<div class="pow-bar"><i data-pow="bar1"></i></div>
-<div class="pow-item">Costo adicional de cómputo <b data-pow="cost"></b></div>
-<div class="pow-bar"><i data-pow="bar2"></i></div>
-<div class="pow-item">Margen con PoW <strong data-pow="after"></strong></div>
-<p data-pow="analysis"></p>
-</div></div>
-<details><summary>Cómo funcionan el desafío y el cálculo de costos</summary>
-<p>Cada intento genera un valor de 32 bits a partir del desafío y un número candidato. Los primeros d bits deben ser cero. Si los valores son uniformes e independientes, el trabajo esperado es de 2ᵈ intentos. La demo usa una función no criptográfica y se detiene a los ocho segundos o al alcanzar 2³⁰ intentos.</p>
-<p>El modelo multiplica las solicitudes por los intentos esperados, divide por las pruebas por segundo y convierte el resultado en horas facturables. Trabajar en paralelo puede reducir la espera. El costo depende del rendimiento y del precio. Los valores son hipotéticos e independientes de tu dispositivo. Se supone que cada solicitud completa su propio desafío. No se envían solicitudes masivas.</p>
-<p>Esta demo funciona en el navegador. En producción, el servidor debe controlar la caducidad y el uso único de cada desafío, vincularlo a la sesión y la operación y limitar la frecuencia de solicitudes. Una dificultad alta también penaliza a compradores con dispositivos lentos.</p>
-</details></section>
+<article><div class="num">MercadoPago</div><h3>Una pasarela para Latinoamérica</h3><p>Definí la arquitectura y desarrollé con mi equipo la pasarela de MercadoLibre y MercadoPago. Integramos las principales tarjetas de la región y participé en las guardias de producción.</p><a class="pay-jump" href="/es/projects/payment-gateway/">Simulador de pagos →</a></article>
+<article><div class="num">PedidosYa</div><h3>De 200 ms a 2 ms en promedio</h3><p>¿En qué zonas de reparto cae una dirección? Desarrollé un servicio de punto en polígono que resolvía la consulta entre miles de áreas en 2 ms de promedio. Con Elasticsearch promediaba 200 ms y los tiempos variaban mucho.</p><a class="pay-jump" href="/es/projects/geospatial-search/">Simulador de zonas →</a></article>
+<article><div class="num">Crowder</div><h3>Pagos para venta de entradas</h3><p>Construí una pasarela con Kotlin y Spring Boot y completé la integración y homologación con Prisma/Payway sobre ISO 8583. Usé DynamoDB y AWS KMS.</p><a class="pay-jump" href="/es/projects/proof-of-work/">Simulador de Proof of Work →</a></article></div></section>
 <section id="experience"><h2>Trayectoria</h2>
 <div class="row"><small>2025 — Actualidad</small><div><h3>Crowder</h3>Líder técnico</div><p>Construí una pasarela de pagos, integré y homologué Prisma/Payway mediante ISO 8583 e implementé un mecanismo de prueba de trabajo para frenar la compra de entradas por bots.</p></div>
 <div class="row"><small>2022 — 2025</small><div><h3>Globant</h3>Ingeniero de software Java senior</div><p>Integré servicios de LATAM Airlines con SABRE, migré código de Java 11 a 17 y participé en guardias de producción.</p></div>

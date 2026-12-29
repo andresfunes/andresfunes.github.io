@@ -1,1 +1,11 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://andresfunes.github.io/</loc></url><url><loc>https://andresfunes.github.io/es/</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://andresfunes.github.io/</loc></url>
+  <url><loc>https://andresfunes.github.io/projects/payment-gateway/</loc></url>
+  <url><loc>https://andresfunes.github.io/projects/geospatial-search/</loc></url>
+  <url><loc>https://andresfunes.github.io/projects/proof-of-work/</loc></url>
+  <url><loc>https://andresfunes.github.io/es/</loc></url>
+  <url><loc>https://andresfunes.github.io/es/projects/payment-gateway/</loc></url>
+  <url><loc>https://andresfunes.github.io/es/projects/geospatial-search/</loc></url>
+  <url><loc>https://andresfunes.github.io/es/projects/proof-of-work/</loc></url>
+</urlset>

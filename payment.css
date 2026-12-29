@@ -1,7 +1,6 @@
 #payments{scroll-margin-top:12px}
 #payments h2{margin:10px 0 14px}
 #payments>p{max-width:760px;color:var(--muted)}
-.pay-jump{display:inline-block;margin-top:20px;font-weight:bold;font-size:15px;color:var(--blue)}
 #payments form:not([hidden]){margin-top:28px;display:grid;grid-template-columns:38% 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:light-dark(#fff,#182439);font-size:15px}
 .pay-controls,.pay-bank{min-width:0;padding:clamp(18px,3vw,36px)}
 .pay-controls{background:light-dark(#eef3ff,#142034);border-right:1px solid var(--line)}

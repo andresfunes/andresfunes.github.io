@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point-in-polygon simulator: delivery zones in 2 ms | Andrés Funes</title>
+<meta name="description" content="Explore how bounding boxes and barycentric coordinates reduced average delivery zone lookup time at PedidosYa from 200 ms to 2 ms.">
+<link rel="canonical" href="https://andresfunes.github.io/projects/geospatial-search/">
+<link rel="alternate" hreflang="en" href="https://andresfunes.github.io/projects/geospatial-search/">
+<link rel="alternate" hreflang="es" href="https://andresfunes.github.io/es/projects/geospatial-search/">
+<link rel="alternate" hreflang="x-default" href="https://andresfunes.github.io/projects/geospatial-search/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Point-in-polygon simulator: delivery zones in 2 ms | Andrés Funes">
+<meta property="og:url" content="https://andresfunes.github.io/projects/geospatial-search/">
+<meta property="og:description" content="Explore how bounding boxes and barycentric coordinates reduced average delivery zone lookup time at PedidosYa from 200 ms to 2 ms.">
+<link rel="icon" href="/favicon.ico">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/zones.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Point-in-polygon search for delivery zones",
+  "url": "https://andresfunes.github.io/projects/geospatial-search/",
+  "inLanguage": "en",
+  "description": "Explore how bounding boxes and barycentric coordinates reduced average delivery zone lookup time at PedidosYa from 200 ms to 2 ms.",
+  "author": {
+    "@type": "Person",
+    "name": "Hector Andrés Funes",
+    "url": "https://andresfunes.github.io/"
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "name": "Point-in-polygon search for delivery zones",
+    "url": "https://andresfunes.github.io/projects/geospatial-search/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript",
+    "inLanguage": "en",
+    "description": "Explore how bounding boxes and barycentric coordinates reduced average delivery zone lookup time at PedidosYa from 200 ms to 2 ms."
+  }
+}</script>
+<script defer src="/zones.js"></script>
+</head><body>
+<header><a class="logo" href="/#top" aria-label="Andrés Funes">AF<span>.</span></a>
+<nav><a href="/#work">Selected work</a><a href="/#experience">Experience</a><a href="/#projects">Personal projects</a></nav>
+<div class="lang"><b>EN</b> / <a lang="es" href="/es/projects/geospatial-search/">ES</a><button hidden id="theme" data-light="Switch to light mode" data-dark="Switch to dark mode">
+<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
+<main id="top" class="case">
+<a class="pay-jump" href="/#work">← Andrés Funes · Selected work</a>
+<section id="zones">
+<div class="tag">PedidosYa · Delivery zones</div>
+<h1>Point-in-polygon search for delivery zones</h1>
+<p>At PedidosYa, I built a two-stage point-in-polygon lookup. First, I checked the address against each delivery zone’s bounding box. Then I used barycentric coordinates to test containment only for the remaining candidates.</p>
+<div class="latency">
+<div class="latency-head"><small>Simulation · 10 queries</small><b>99% lower average latency</b></div>
+<div class="latency-pair"><div class="latency-card"><h3>Elasticsearch</h3><strong>200 ms</strong> average
+<div class="latency-chart"></div><div class="latency-values"></div></div><div class="latency-card"><h3>Two-stage point-in-polygon</h3><strong>2 ms</strong> average
+<div class="latency-chart"></div><div class="latency-values"></div></div></div>
+<div class="latency-actions"><button type="button" class="latency-run">Simulate 10 queries</button><span aria-live="polite"></span></div>
+<p>The averages come from the original project. Individual times are fictional examples illustrating variability. Both charts use the same 0–500 ms scale. Playback is slowed down by a factor of four.</p>
+</div>
+<h3>How many exact tests does the filter save?</h3>
+<p>Both searches use the same 1,000 polygons in memory and the same barycentric test. Only the initial filter changes. Times in microseconds are measured in your browser.</p>
+<p>Click any map or use the arrow keys. Blue outlines show candidates and green highlights show matches.</p><div class="zone-flow"><div><b>1,000</b> boxes checked</div><div><b class="remaining"></b> exact tests</div><div><b class="found"></b> matches</div></div><div class="zone-demo">
+<div class="zone-case">
+<h3>Full scan</h3>
+<p>Runs the barycentric test on all 1,000 polygons.</p>
+<div class="zone-stats"><div>Exact polygon tests<strong class="count"></strong></div>
+<div>Time per query<strong class="duration"></strong></div></div>
+<svg viewBox="0 0 720 400" tabindex="0" role="application" aria-label="Full scan. Click any map or use the arrow keys. Blue outlines show candidates and green highlights show matches.">
+<path class="all"/><path class="candidates"/><path class="matches"/><circle class="pin" r="8"/>
+</svg></div>
+<div class="zone-case">
+<h3>Bounding box filter</h3>
+<p>Checks 1,000 rectangles. Dashed outlines mark those containing the point.</p>
+<div class="zone-stats"><div>Exact polygon tests<strong class="count"></strong></div>
+<div>Time per query<strong class="duration"></strong></div></div>
+<svg viewBox="0 0 720 400" tabindex="0" role="application" aria-label="Bounding box filter. Click any map or use the arrow keys. Blue outlines show candidates and green highlights show matches.">
+<path class="all"/><path class="candidates"/><path class="matches"/><path class="boxes"/><circle class="pin" r="8"/>
+</svg></div>
+</div>
+<div class="zone-summary"><p role="status"></p><button type="button">Try another point</button></div>
+<p>Bounding boxes eliminate <b class="saved"></b> of the full scan’s exact tests. An address can be inside a rectangle but outside its delivery zone.</p>
+<p>Times are averages of repeated queries in your browser, excluding data preparation and map rendering.</p>
+<div id="triangles">
+<small>Zone 1 · Close-up</small>
+<h3>From one hexagon to four triangles</h3>
+<p>Starting at V0, the first vertex, draw diagonals to V2, V3 and V4. This splits the convex hexagon into four triangles. Drag the orange point or move it with the arrow keys.</p>
+<div class="geo-body">
+<div><svg viewBox="0 0 480 360" tabindex="0" role="application" aria-label="Move the point with the arrow keys"></svg>
+<div class="geo-presets"><button type="button">Inside</button><button type="button">On diagonal</button><button type="button">Outside</button></div>
+</div>
+<div><div class="verdict" role="status"></div>
+<p>Select a row to inspect a triangle. Its three barycentric coordinates are the vertex weights and sum to 1 before rounding.</p>
+<div class="weights"></div>
+<p class="reason" aria-live="polite"></p></div></div>
+<p>The point belongs to the polygon if at least one triangle has three nonnegative weights. This includes points on the boundary.</p>
+</div>
+</section>
+<section class="notes">
+<h2>What made the lookup faster?</h2>
+<p>I kept the polygons in memory and rejected zones outside the address range with four bound comparisons per zone. The more expensive triangle tests ran only for candidates. The times above are historical averages. The map uses synthetic zones.</p>
+<p>For each convex hexagon, I connect the first vertex to the nonadjacent vertices. This produces four triangles. A point belongs to a triangle if its three barycentric weights are nonnegative and sum to one. Concave polygons can require a different triangulation.</p>
+</section>
+<section><h2>More simulators</h2>
+<div class="links"><a href="/projects/payment-gateway/">Payment retries and idempotency →</a><a href="/projects/proof-of-work/">Proof of Work for ticket sales →</a></div></section>
+</main>
+<footer><strong>Hector Andrés Funes</strong><a href="https://www.linkedin.com/in/andresfunes/">LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

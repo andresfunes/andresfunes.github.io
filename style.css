@@ -54,3 +54,9 @@ html[data-theme="dark"] .hero img{filter:invert(1) hue-rotate(180deg) saturate(.
 
 :root[data-theme="dark"]{color-scheme:dark}
 :root[data-theme="light"]{color-scheme:light}
+
+.pay-jump{display:inline-block;margin-top:20px;font-weight:bold;font-size:15px;color:var(--blue)}
+.case>section:first-of-type{border:0;padding-top:30px}
+.case h1{font-size:clamp(36px,5vw,66px);letter-spacing:-.055em;margin:12px 0 18px;text-wrap:balance}
+.case .notes p{max-width:75ch;color:var(--muted);margin-top:1em}
+.case .links a{overflow-wrap:anywhere}

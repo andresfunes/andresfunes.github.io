@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador de pasarela de pagos e idempotencia | Andrés Funes</title>
+<meta name="description" content="Simulá una respuesta bancaria perdida. Compará reintentos con y sin clave de idempotencia y seguí cada cobro en un diagrama de secuencia animado.">
+<link rel="canonical" href="https://andresfunes.github.io/es/projects/payment-gateway/">
+<link rel="alternate" hreflang="en" href="https://andresfunes.github.io/projects/payment-gateway/">
+<link rel="alternate" hreflang="es" href="https://andresfunes.github.io/es/projects/payment-gateway/">
+<link rel="alternate" hreflang="x-default" href="https://andresfunes.github.io/projects/payment-gateway/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulador de pasarela de pagos e idempotencia | Andrés Funes">
+<meta property="og:url" content="https://andresfunes.github.io/es/projects/payment-gateway/">
+<meta property="og:description" content="Simulá una respuesta bancaria perdida. Compará reintentos con y sin clave de idempotencia y seguí cada cobro en un diagrama de secuencia animado.">
+<link rel="icon" href="/favicon.ico">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/payment.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Reintentos e idempotencia en pagos",
+  "url": "https://andresfunes.github.io/es/projects/payment-gateway/",
+  "inLanguage": "es",
+  "description": "Simulá una respuesta bancaria perdida. Compará reintentos con y sin clave de idempotencia y seguí cada cobro en un diagrama de secuencia animado.",
+  "author": {
+    "@type": "Person",
+    "name": "Hector Andrés Funes",
+    "url": "https://andresfunes.github.io/es/"
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "name": "Reintentos e idempotencia en pagos",
+    "url": "https://andresfunes.github.io/es/projects/payment-gateway/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript",
+    "inLanguage": "es",
+    "description": "Simulá una respuesta bancaria perdida. Compará reintentos con y sin clave de idempotencia y seguí cada cobro en un diagrama de secuencia animado."
+  }
+}</script>
+<script defer src="/payment.js"></script>
+</head><body>
+<header><a class="logo" href="/es/#top" aria-label="Andrés Funes">AF<span>.</span></a>
+<nav><a href="/es/#work">Proyectos destacados</a><a href="/es/#experience">Trayectoria</a><a href="/es/#projects">Proyectos personales</a></nav>
+<div class="lang"><a lang="en" href="/projects/payment-gateway/">EN</a> / <b>ES</b><button hidden id="theme" data-light="Activar modo claro" data-dark="Activar modo oscuro">
+<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
+<main id="top" class="case">
+<a class="pay-jump" href="/es/#work">← Andrés Funes · Proyectos destacados</a>
+<section id="payments" aria-labelledby="pay-title">
+<div class="tag">Pasarela de pagos · Demo interactiva</div>
+<h1 id="pay-title">Reintentos e idempotencia en pagos</h1>
+<p>¿Qué pasa si el banco cobra pero la aplicación nunca recibe la respuesta? Probá una compra y seguí el movimiento del dinero. Los importes son ficticios y todo ocurre en tu navegador.</p>
+<noscript>Activá JavaScript para probar el simulador.</noscript>
+<form hidden autocomplete="off">
+<div class="pay-controls">
+<label>Importe de compra · USD
+<input inputmode="decimal" required maxlength="8" value="125,00"></label>
+<label>Escenario
+<select><option value="approve">Pago aprobado</option>
+<option value="decline">Fondos insuficientes</option>
+<option value="timeout">Respuesta perdida al cobrar</option></select></label>
+<button class="pay-compare" type="button" hidden>Comparar ambos reintentos</button>
+<button class="pay-main" type="submit"></button>
+<button class="pay-alt" type="button" hidden></button>
+</div>
+<div class="pay-bank">
+<div class="pay-head"><small>Estado del pago</small><button class="pay-reset" type="button">↺ Reiniciar</button></div>
+<div class="pay-sides" role="status" aria-atomic="true">
+<div><span>Banco</span><strong class="pay-ledger"></strong></div>
+<div><span>Pasarela</span><strong class="pay-status"></strong></div>
+</div>
+<p class="pay-hint"></p>
+<small>Saldos del banco</small>
+<div class="pay-values"><span>Reservado<output></output></span><span>Cobrado<output></output></span><span>Devuelto<output></output></span><span>Neto<output></output></span></div>
+<small>Movimientos · más reciente primero</small>
+<p class="pay-empty">Acá vas a ver tu primera solicitud.</p>
+<ol aria-live="polite"></ol>
+</div>
+<div class="pay-comparison" hidden></div>
+</form>
+<details><summary>¿Cómo se evita cobrar dos veces al reintentar?</summary>
+<p>Cada captura tiene una clave de idempotencia, por ejemplo cap_001. La demo guarda el resultado en memoria antes de responder. Si se pierde la respuesta, al repetir la misma solicitud con la misma clave se recupera el resultado guardado. Si el reintento llega sin clave, este banco simulado lo acepta como una nueva operación y cobra dos veces. Los importes muestran lo que registró el banco simulado, incluso cuando la aplicación sigue esperando. Reiniciar borra la simulación.</p></details>
+</section>
+<section class="notes">
+<h2>¿Cómo puede una compra generar dos cobros?</h2>
+<p>Cuando vence el tiempo de espera, el comercio sabe cuánto esperó. El banco podría haber aprobado el cobro. Elegí la respuesta perdida y compará lo que registró el banco con lo que ve la pasarela.</p>
+<p>Al reintentar, conviene conservar el identificador de la operación original. El servicio que ejecuta el cobro debe reconocerlo y devolver el resultado existente. Con un identificador nuevo, el reintento puede convertirse en otra compra.</p>
+</section>
+<section><h2>Otros simuladores</h2>
+<div class="links"><a href="/es/projects/geospatial-search/">Búsqueda de punto en polígono →</a><a href="/es/projects/proof-of-work/">Proof of Work para venta de entradas →</a></div></section>
+</main>
+<footer><strong>Hector Andrés Funes</strong><a href="https://www.linkedin.com/in/andresfunes/">LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a><a href="#top">Volver arriba ↑</a></footer>
+</body></html>

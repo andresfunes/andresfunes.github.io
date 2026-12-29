@@ -49,13 +49,7 @@
     }
   }
 }</script>
-<link rel="stylesheet" href="./payment.css">
-<script defer src="./payment.js"></script>
-<link rel="stylesheet" href="./zones.css">
-<script defer src="./zones.js"></script>
-<link rel="stylesheet" href="./ticket.css">
-<script defer src="./ticket-work.js"></script>
-<script defer src="./ticket.js"></script>
+<script defer src="./legacy-links.js"></script>
 </head><body>
 <header><a class="logo" href="#top" aria-label="Andrés Funes">AF<span>.</span></a>
 <nav><a href="#work">Selected work</a><a href="#experience">Experience</a><a href="#projects">Personal projects</a></nav>
@@ -66,138 +60,12 @@
 <h1>Andrés Funes<span>.</span></h1>
 <p class="intro">I design and build payment platforms and backend services.</p>
 <p class="bio">I designed the architecture of the MercadoPago gateway and built location services at PedidosYa. Today I lead technical work at Crowder.</p>
-<div class="links"><a href="https://www.linkedin.com/in/andresfunes/">Connect on LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a></div><a class="pay-jump" href="#payments">Try the payment simulator ↓</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/andresfunes/">Connect on LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a></div><a class="pay-jump" href="/projects/payment-gateway/">Try the payment simulator →</a></div>
 <img src="./system.svg" width="500" height="450" style="height:auto" alt=""></div>
 <section id="work"><h2>Selected work</h2><div class="grid">
-<article><div class="num">MercadoPago</div><h3>A gateway for Latin America</h3><p>I designed the architecture and built the gateway with my team. It connected MercadoLibre and MercadoPago to major card networks across the region. I also supported it on call.</p></article>
-<article><div class="num">PedidosYa</div><h3>From 200 ms to 2 ms on average</h3><p>Which delivery areas contain a given address? I built a point-in-polygon service that answered that question across thousands of areas in 2 ms on average. Elasticsearch lookups previously averaged 200 ms with high variability.</p><a class="pay-jump" href="#zones">Try simulated zones ↓</a></article>
-<article><div class="num">Crowder</div><h3>Card payments for ticketing</h3><p>I built a gateway in Kotlin and Spring Boot, then worked through ISO 8583 integration and certification with Prisma/Payway. The stack included DynamoDB and AWS KMS.</p><a class="pay-jump" href="#pow">Try the ticket challenge ↓</a></article></div></section>
-<section id="payments" aria-labelledby="pay-title">
-<div class="tag">Interactive demo</div>
-<h2 id="pay-title">Payment simulator</h2>
-<p>What if the bank charges you but the app never gets the response? Try a test purchase and follow the money. All amounts are fictional and stay in your browser.</p>
-<noscript>Enable JavaScript to run the simulation.</noscript>
-<form hidden autocomplete="off">
-<div class="pay-controls">
-<label>Purchase amount · USD
-<input inputmode="decimal" required maxlength="8" value="125.00"></label>
-<label>Scenario
-<select><option value="approve">Approved payment</option>
-<option value="decline">Insufficient funds</option>
-<option value="timeout">Lost capture response</option></select></label>
-<button class="pay-compare" type="button" hidden>Compare both retries</button>
-<button class="pay-main" type="submit"></button>
-<button class="pay-alt" type="button" hidden></button>
-</div>
-<div class="pay-bank">
-<div class="pay-head"><small>Payment status</small><button class="pay-reset" type="button">↺ Reset</button></div>
-<div class="pay-sides" role="status" aria-atomic="true">
-<div><span>Bank</span><strong class="pay-ledger"></strong></div>
-<div><span>Gateway</span><strong class="pay-status"></strong></div>
-</div>
-<p class="pay-hint"></p>
-<small>Bank balances</small>
-<div class="pay-values"><span>On hold<output></output></span><span>Charged<output></output></span><span>Refunded<output></output></span><span>Net<output></output></span></div>
-<small>Transaction log · latest first</small>
-<p class="pay-empty">Your first request will appear here.</p>
-<ol aria-live="polite"></ol>
-</div>
-<div class="pay-comparison" hidden></div>
-</form>
-<details><summary>How does a retry avoid a second charge?</summary>
-<p>Each capture has an idempotency key, such as cap_001. This demo stores the result in memory before sending the response. If that response is lost, repeating the same request with the same key returns the saved result. Without a key, this simulated bank accepts the retry as a new transaction and charges twice. The amounts show the bank’s simulated records, even when the app is still waiting. Resetting clears the simulation.</p></details>
-</section>
-<section id="zones">
-<div class="tag">PedidosYa · Delivery zones</div>
-<h2>From 200 ms to 2 ms per lookup</h2>
-<p>At PedidosYa, I built a two-stage point-in-polygon lookup. First, I checked the address against each delivery zone’s bounding box. Then I used barycentric coordinates to test containment only for the remaining candidates.</p>
-<div class="latency">
-<div class="latency-head"><small>Simulation · 10 queries</small><b>99% lower average latency</b></div>
-<div class="latency-pair"><div class="latency-card"><h3>Elasticsearch</h3><strong>200 ms</strong> average
-<div class="latency-chart"></div><div class="latency-values"></div></div><div class="latency-card"><h3>Two-stage point-in-polygon</h3><strong>2 ms</strong> average
-<div class="latency-chart"></div><div class="latency-values"></div></div></div>
-<div class="latency-actions"><button type="button" class="latency-run">Simulate 10 queries</button><span aria-live="polite"></span></div>
-<p>The averages come from the original project. Individual times are fictional examples illustrating variability. Both charts use the same 0–500 ms scale. Playback is slowed down by a factor of four.</p>
-</div>
-<h3>How many exact tests does the filter save?</h3>
-<p>Both searches use the same 1,000 polygons in memory and the same barycentric test. Only the initial filter changes. Times in microseconds are measured in your browser.</p>
-<p>Click any map or use the arrow keys. Blue outlines show candidates and green highlights show matches.</p><div class="zone-flow"><div><b>1,000</b> boxes checked</div><div><b class="remaining"></b> exact tests</div><div><b class="found"></b> matches</div></div><div class="zone-demo">
-<div class="zone-case">
-<h3>Full scan</h3>
-<p>Runs the barycentric test on all 1,000 polygons.</p>
-<div class="zone-stats"><div>Exact polygon tests<strong class="count"></strong></div>
-<div>Time per query<strong class="duration"></strong></div></div>
-<svg viewBox="0 0 720 400" tabindex="0" role="application" aria-label="Full scan. Click any map or use the arrow keys. Blue outlines show candidates and green highlights show matches.">
-<path class="all"/><path class="candidates"/><path class="matches"/><circle class="pin" r="8"/>
-</svg></div>
-<div class="zone-case">
-<h3>Bounding box filter</h3>
-<p>Checks 1,000 rectangles. Dashed outlines mark those containing the point.</p>
-<div class="zone-stats"><div>Exact polygon tests<strong class="count"></strong></div>
-<div>Time per query<strong class="duration"></strong></div></div>
-<svg viewBox="0 0 720 400" tabindex="0" role="application" aria-label="Bounding box filter. Click any map or use the arrow keys. Blue outlines show candidates and green highlights show matches.">
-<path class="all"/><path class="candidates"/><path class="matches"/><path class="boxes"/><circle class="pin" r="8"/>
-</svg></div>
-</div>
-<div class="zone-summary"><p role="status"></p><button type="button">Try another point</button></div>
-<p>Bounding boxes eliminate <b class="saved"></b> of the full scan’s exact tests. An address can be inside a rectangle but outside its delivery zone.</p>
-<p>Times are averages of repeated queries in your browser, excluding data preparation and map rendering.</p>
-<div id="triangles">
-<small>Zone 1 · Close-up</small>
-<h3>From one hexagon to four triangles</h3>
-<p>Starting at V0, the first vertex, draw diagonals to V2, V3 and V4. This splits the convex hexagon into four triangles. Drag the orange point or move it with the arrow keys.</p>
-<div class="geo-body">
-<div><svg viewBox="0 0 480 360" tabindex="0" role="application" aria-label="Move the point with the arrow keys"></svg>
-<div class="geo-presets"><button type="button">Inside</button><button type="button">On diagonal</button><button type="button">Outside</button></div>
-</div>
-<div><div class="verdict" role="status"></div>
-<p>Select a row to inspect a triangle. Its three barycentric coordinates are the vertex weights and sum to 1 before rounding.</p>
-<div class="weights"></div>
-<p class="reason" aria-live="polite"></p></div></div>
-<p>The point belongs to the polygon if at least one triangle has three nonnegative weights. This includes points on the boundary.</p>
-</div>
-</section>
-<section id="pow">
-<div class="tag">Proof of Work · Ticketing</div>
-<h2>When does automated ticket resale stop paying off?</h2>
-<p>A bot can solve the same challenge as a buyer. The difference is how many times it has to pay the computational cost. Try one reservation, then explore when resale stops paying off.</p>
-<div class="pow-live">
-<div class="pow-pass"><small>01 / Single reservation</small>
-<h3>General admission</h3>
-<label>Difficulty<select data-pow="bits">
-<option value="20">Low · 20 bits</option><option value="24" selected>Medium · 24 bits</option><option value="27">High · 27 bits</option></select></label>
-<button data-pow="run" type="button">Request a ticket</button>
-<button data-pow="again" type="button" disabled>Reuse proof</button>
-</div>
-<div class="pow-receipt">
-<small>Challenge · <span data-pow="seed"></span></small>
-<p role="status" data-pow="status"></p>
-<div class="pow-stats"><div>Client attempts<b data-pow="checks">—</b></div><div>Search time<b data-pow="time">—</b></div><div>Verifier checks<b data-pow="verify">—</b></div><div>Expected attempts<b data-pow="expected">—</b></div></div>
-<p>Your browser searches for a valid number. The simulated server checks it once and marks the challenge as used. Search time varies, even at the same difficulty.</p>
-</div></div>
-<div class="pow-model">
-<div><small>02 / Resale scenario</small>
-<h3>Change the assumptions</h3>
-<label>Reservation attempts <output data-pow="volumeValue"></output><input type="range" data-pow="volume" min="1000" max="1000000" step="1000" value="100000"></label>
-<label>Million trials/s per unit <output data-pow="rateValue"></output><input type="range" data-pow="rate" min="1" max="200" step="1" value="20"></label>
-<label>USD per compute unit-hour <output data-pow="priceValue"></output><input type="range" data-pow="price" min="0.05" max="5" step="0.05" value="1"></label>
-<label>Tickets resold <output data-pow="winsValue"></output><input type="range" data-pow="wins" min="0" max="100" step="1" value="1"></label>
-<label>USD margin per ticket <output data-pow="marginValue"></output><input type="range" data-pow="margin" min="1" max="200" step="1" value="20"></label>
-</div>
-<div class="pow-balance"><small>Estimated outcome</small>
-<div class="pow-stats"><div>Per request<b data-pow="seconds">—</b></div><div>Total compute<b data-pow="hours">—</b></div></div>
-<div class="pow-item">Margin without PoW <b data-pow="before"></b></div>
-<div class="pow-bar"><i data-pow="bar1"></i></div>
-<div class="pow-item">Added compute cost <b data-pow="cost"></b></div>
-<div class="pow-bar"><i data-pow="bar2"></i></div>
-<div class="pow-item">Margin after PoW <strong data-pow="after"></strong></div>
-<p data-pow="analysis"></p>
-</div></div>
-<details><summary>How the challenge and cost model work</summary>
-<p>Each attempt generates a 32-bit score from the challenge and a candidate number. The first d bits must be zero. Assuming uniform independent scores, the expected work is 2ᵈ trials. The demo uses a non-cryptographic sampler and stops after eight seconds or 2³⁰ trials.</p>
-<p>The model multiplies requests by expected trials, divides by trials per second and converts seconds to billable hours. Parallel workers can finish sooner. Total cost depends on throughput and price. These are hypothetical inputs, independent of your device. Every request is assumed to complete its own challenge. No bulk requests are sent.</p>
-<p>This browser-only demo illustrates the trade-off. A real service needs server-side enforcement with expiring, single-use challenges bound to the session and operation, plus rate limits. Higher difficulty also penalizes buyers on slower devices.</p>
-</details></section>
+<article><div class="num">MercadoPago</div><h3>A gateway for Latin America</h3><p>I designed the architecture and built the gateway with my team. It connected MercadoLibre and MercadoPago to major card networks across the region. I also supported it on call.</p><a class="pay-jump" href="/projects/payment-gateway/">Payment simulator →</a></article>
+<article><div class="num">PedidosYa</div><h3>From 200 ms to 2 ms on average</h3><p>Which delivery areas contain a given address? I built a point-in-polygon service that answered that question across thousands of areas in 2 ms on average. Elasticsearch lookups previously averaged 200 ms with high variability.</p><a class="pay-jump" href="/projects/geospatial-search/">Delivery zone simulator →</a></article>
+<article><div class="num">Crowder</div><h3>Card payments for ticketing</h3><p>I built a gateway in Kotlin and Spring Boot, then worked through ISO 8583 integration and certification with Prisma/Payway. The stack included DynamoDB and AWS KMS.</p><a class="pay-jump" href="/projects/proof-of-work/">Proof of Work simulator →</a></article></div></section>
 <section id="experience"><h2>Experience</h2>
 <div class="row"><small>2025 — Present</small><div><h3>Crowder</h3>Technical Lead</div><p>Built a payment gateway and integrated it with Prisma/Payway over ISO 8583, including certification. Developed a proof-of-work mechanism to deter bots buying tickets.</p></div>
 <div class="row"><small>2022 — 2025</small><div><h3>Globant</h3>Senior Java Software Engineer</div><p>Integrated LATAM Airlines services with SABRE, migrated code from Java 11 to 17 and provided on-call support.</p></div>

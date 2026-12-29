@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof of Work simulator for ticket sales | Andrés Funes</title>
+<meta name="description" content="Simulate a ticket reservation, verify a proof and explore how challenge difficulty, resale margins and request volume affect bot profitability.">
+<link rel="canonical" href="https://andresfunes.github.io/projects/proof-of-work/">
+<link rel="alternate" hreflang="en" href="https://andresfunes.github.io/projects/proof-of-work/">
+<link rel="alternate" hreflang="es" href="https://andresfunes.github.io/es/projects/proof-of-work/">
+<link rel="alternate" hreflang="x-default" href="https://andresfunes.github.io/projects/proof-of-work/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Proof of Work simulator for ticket sales | Andrés Funes">
+<meta property="og:url" content="https://andresfunes.github.io/projects/proof-of-work/">
+<meta property="og:description" content="Simulate a ticket reservation, verify a proof and explore how challenge difficulty, resale margins and request volume affect bot profitability.">
+<link rel="icon" href="/favicon.ico">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/ticket.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Proof of Work for ticket sales",
+  "url": "https://andresfunes.github.io/projects/proof-of-work/",
+  "inLanguage": "en",
+  "description": "Simulate a ticket reservation, verify a proof and explore how challenge difficulty, resale margins and request volume affect bot profitability.",
+  "author": {
+    "@type": "Person",
+    "name": "Hector Andrés Funes",
+    "url": "https://andresfunes.github.io/"
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "name": "Proof of Work for ticket sales",
+    "url": "https://andresfunes.github.io/projects/proof-of-work/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript",
+    "inLanguage": "en",
+    "description": "Simulate a ticket reservation, verify a proof and explore how challenge difficulty, resale margins and request volume affect bot profitability."
+  }
+}</script>
+<script defer src="/ticket-work.js"></script>
+<script defer src="/ticket.js"></script>
+</head><body>
+<header><a class="logo" href="/#top" aria-label="Andrés Funes">AF<span>.</span></a>
+<nav><a href="/#work">Selected work</a><a href="/#experience">Experience</a><a href="/#projects">Personal projects</a></nav>
+<div class="lang"><b>EN</b> / <a lang="es" href="/es/projects/proof-of-work/">ES</a><button hidden id="theme" data-light="Switch to light mode" data-dark="Switch to dark mode">
+<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
+<main id="top" class="case">
+<a class="pay-jump" href="/#work">← Andrés Funes · Selected work</a>
+<section id="pow">
+<div class="tag">Proof of Work · Ticketing</div>
+<h1>Proof of Work for ticket sales</h1>
+<p>A bot can solve the same challenge as a buyer. The difference is how many times it has to pay the computational cost. Try one reservation, then explore when resale stops paying off.</p>
+<div class="pow-live">
+<div class="pow-pass"><small>01 / Single reservation</small>
+<h3>General admission</h3>
+<label>Difficulty<select data-pow="bits">
+<option value="20">Low · 20 bits</option><option value="24" selected>Medium · 24 bits</option><option value="27">High · 27 bits</option></select></label>
+<button data-pow="run" type="button">Request a ticket</button>
+<button data-pow="again" type="button" disabled>Reuse proof</button>
+</div>
+<div class="pow-receipt">
+<small>Challenge · <span data-pow="seed"></span></small>
+<p role="status" data-pow="status"></p>
+<div class="pow-stats"><div>Client attempts<b data-pow="checks">—</b></div><div>Search time<b data-pow="time">—</b></div><div>Verifier checks<b data-pow="verify">—</b></div><div>Expected attempts<b data-pow="expected">—</b></div></div>
+<p>Your browser searches for a valid number. The simulated server checks it once and marks the challenge as used. Search time varies, even at the same difficulty.</p>
+</div></div>
+<div class="pow-model">
+<div><small>02 / Resale scenario</small>
+<h3>Change the assumptions</h3>
+<label>Reservation attempts <output data-pow="volumeValue"></output><input type="range" data-pow="volume" min="1000" max="1000000" step="1000" value="100000"></label>
+<label>Million trials/s per unit <output data-pow="rateValue"></output><input type="range" data-pow="rate" min="1" max="200" step="1" value="20"></label>
+<label>USD per compute unit-hour <output data-pow="priceValue"></output><input type="range" data-pow="price" min="0.05" max="5" step="0.05" value="1"></label>
+<label>Tickets resold <output data-pow="winsValue"></output><input type="range" data-pow="wins" min="0" max="100" step="1" value="1"></label>
+<label>USD margin per ticket <output data-pow="marginValue"></output><input type="range" data-pow="margin" min="1" max="200" step="1" value="20"></label>
+</div>
+<div class="pow-balance"><small>Estimated outcome</small>
+<div class="pow-stats"><div>Per request<b data-pow="seconds">—</b></div><div>Total compute<b data-pow="hours">—</b></div></div>
+<div class="pow-item">Margin without PoW <b data-pow="before"></b></div>
+<div class="pow-bar"><i data-pow="bar1"></i></div>
+<div class="pow-item">Added compute cost <b data-pow="cost"></b></div>
+<div class="pow-bar"><i data-pow="bar2"></i></div>
+<div class="pow-item">Margin after PoW <strong data-pow="after"></strong></div>
+<p data-pow="analysis"></p>
+</div></div>
+<details><summary>How the challenge and cost model work</summary>
+<p>Each attempt generates a 32-bit score from the challenge and a candidate number. The first d bits must be zero. Assuming uniform independent scores, the expected work is 2ᵈ trials. The demo uses a non-cryptographic sampler and stops after eight seconds or 2³⁰ trials.</p>
+<p>The model multiplies requests by expected trials, divides by trials per second and converts seconds to billable hours. Parallel workers can finish sooner. Total cost depends on throughput and price. These are hypothetical inputs, independent of your device. Every request is assumed to complete its own challenge. No bulk requests are sent.</p>
+<p>This browser-only demo illustrates the trade-off. A real service needs server-side enforcement with expiring, single-use challenges bound to the session and operation, plus rate limits. Higher difficulty also penalizes buyers on slower devices.</p>
+</details></section>
+<section class="notes">
+<h2>What does a bot pay per reservation?</h2>
+<p>Each extra bit doubles the expected number of attempts. The simulated server checks one answer and rejects reuse. Compare the cost of solving many challenges with the expected profit per ticket.</p>
+<p>Difficulty also affects legitimate buyers on slower devices. The browser uses a simplified scoring function for teaching. The estimated costs depend on your assumptions and do not guarantee that resale becomes unprofitable.</p>
+</section>
+<section><h2>More simulators</h2>
+<div class="links"><a href="/projects/payment-gateway/">Payment retries and idempotency →</a><a href="/projects/geospatial-search/">Point-in-polygon search for delivery zones →</a></div></section>
+</main>
+<footer><strong>Hector Andrés Funes</strong><a href="https://www.linkedin.com/in/andresfunes/">LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

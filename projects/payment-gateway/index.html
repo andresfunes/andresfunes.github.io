@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment gateway simulator: idempotency and retries | Andrés Funes</title>
+<meta name="description" content="Simulate a lost bank response. Compare retries with and without an idempotency key and follow each charge through an animated sequence diagram.">
+<link rel="canonical" href="https://andresfunes.github.io/projects/payment-gateway/">
+<link rel="alternate" hreflang="en" href="https://andresfunes.github.io/projects/payment-gateway/">
+<link rel="alternate" hreflang="es" href="https://andresfunes.github.io/es/projects/payment-gateway/">
+<link rel="alternate" hreflang="x-default" href="https://andresfunes.github.io/projects/payment-gateway/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Payment gateway simulator: idempotency and retries | Andrés Funes">
+<meta property="og:url" content="https://andresfunes.github.io/projects/payment-gateway/">
+<meta property="og:description" content="Simulate a lost bank response. Compare retries with and without an idempotency key and follow each charge through an animated sequence diagram.">
+<link rel="icon" href="/favicon.ico">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/payment.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Payment retries and idempotency",
+  "url": "https://andresfunes.github.io/projects/payment-gateway/",
+  "inLanguage": "en",
+  "description": "Simulate a lost bank response. Compare retries with and without an idempotency key and follow each charge through an animated sequence diagram.",
+  "author": {
+    "@type": "Person",
+    "name": "Hector Andrés Funes",
+    "url": "https://andresfunes.github.io/"
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "name": "Payment retries and idempotency",
+    "url": "https://andresfunes.github.io/projects/payment-gateway/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript",
+    "inLanguage": "en",
+    "description": "Simulate a lost bank response. Compare retries with and without an idempotency key and follow each charge through an animated sequence diagram."
+  }
+}</script>
+<script defer src="/payment.js"></script>
+</head><body>
+<header><a class="logo" href="/#top" aria-label="Andrés Funes">AF<span>.</span></a>
+<nav><a href="/#work">Selected work</a><a href="/#experience">Experience</a><a href="/#projects">Personal projects</a></nav>
+<div class="lang"><b>EN</b> / <a lang="es" href="/es/projects/payment-gateway/">ES</a><button hidden id="theme" data-light="Switch to light mode" data-dark="Switch to dark mode">
+<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
+<main id="top" class="case">
+<a class="pay-jump" href="/#work">← Andrés Funes · Selected work</a>
+<section id="payments" aria-labelledby="pay-title">
+<div class="tag">Payment gateway · Interactive demo</div>
+<h1 id="pay-title">Payment retries and idempotency</h1>
+<p>What if the bank charges you but the app never gets the response? Try a test purchase and follow the money. All amounts are fictional and stay in your browser.</p>
+<noscript>Enable JavaScript to run the simulation.</noscript>
+<form hidden autocomplete="off">
+<div class="pay-controls">
+<label>Purchase amount · USD
+<input inputmode="decimal" required maxlength="8" value="125.00"></label>
+<label>Scenario
+<select><option value="approve">Approved payment</option>
+<option value="decline">Insufficient funds</option>
+<option value="timeout">Lost capture response</option></select></label>
+<button class="pay-compare" type="button" hidden>Compare both retries</button>
+<button class="pay-main" type="submit"></button>
+<button class="pay-alt" type="button" hidden></button>
+</div>
+<div class="pay-bank">
+<div class="pay-head"><small>Payment status</small><button class="pay-reset" type="button">↺ Reset</button></div>
+<div class="pay-sides" role="status" aria-atomic="true">
+<div><span>Bank</span><strong class="pay-ledger"></strong></div>
+<div><span>Gateway</span><strong class="pay-status"></strong></div>
+</div>
+<p class="pay-hint"></p>
+<small>Bank balances</small>
+<div class="pay-values"><span>On hold<output></output></span><span>Charged<output></output></span><span>Refunded<output></output></span><span>Net<output></output></span></div>
+<small>Transaction log · latest first</small>
+<p class="pay-empty">Your first request will appear here.</p>
+<ol aria-live="polite"></ol>
+</div>
+<div class="pay-comparison" hidden></div>
+</form>
+<details><summary>How does a retry avoid a second charge?</summary>
+<p>Each capture has an idempotency key, such as cap_001. This demo stores the result in memory before sending the response. If that response is lost, repeating the same request with the same key returns the saved result. Without a key, this simulated bank accepts the retry as a new transaction and charges twice. The amounts show the bank’s simulated records, even when the app is still waiting. Resetting clears the simulation.</p></details>
+</section>
+<section class="notes">
+<h2>Why can one purchase produce two charges?</h2>
+<p>A timeout tells the merchant how long it waited. It says nothing about whether the bank approved the charge. Choose the lost response and compare the bank’s record with the gateway’s view.</p>
+<p>A retry should keep the original operation ID. The service that executes the charge must recognize that ID and return the existing outcome. A new ID can turn the retry into a second purchase.</p>
+</section>
+<section><h2>More simulators</h2>
+<div class="links"><a href="/projects/geospatial-search/">Point-in-polygon search for delivery zones →</a><a href="/projects/proof-of-work/">Proof of Work for ticket sales →</a></div></section>
+</main>
+<footer><strong>Hector Andrés Funes</strong><a href="https://www.linkedin.com/in/andresfunes/">LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

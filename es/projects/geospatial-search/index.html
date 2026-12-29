@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punto en polígono y zonas de reparto en 2 ms | Andrés Funes</title>
+<meta name="description" content="Explorá cómo usé bounding boxes y coordenadas baricéntricas en PedidosYa para reducir de 200 ms a 2 ms el tiempo promedio de búsqueda de zonas de reparto.">
+<link rel="canonical" href="https://andresfunes.github.io/es/projects/geospatial-search/">
+<link rel="alternate" hreflang="en" href="https://andresfunes.github.io/projects/geospatial-search/">
+<link rel="alternate" hreflang="es" href="https://andresfunes.github.io/es/projects/geospatial-search/">
+<link rel="alternate" hreflang="x-default" href="https://andresfunes.github.io/projects/geospatial-search/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Punto en polígono y zonas de reparto en 2 ms | Andrés Funes">
+<meta property="og:url" content="https://andresfunes.github.io/es/projects/geospatial-search/">
+<meta property="og:description" content="Explorá cómo usé bounding boxes y coordenadas baricéntricas en PedidosYa para reducir de 200 ms a 2 ms el tiempo promedio de búsqueda de zonas de reparto.">
+<link rel="icon" href="/favicon.ico">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/zones.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Búsqueda de punto en polígono",
+  "url": "https://andresfunes.github.io/es/projects/geospatial-search/",
+  "inLanguage": "es",
+  "description": "Explorá cómo usé bounding boxes y coordenadas baricéntricas en PedidosYa para reducir de 200 ms a 2 ms el tiempo promedio de búsqueda de zonas de reparto.",
+  "author": {
+    "@type": "Person",
+    "name": "Hector Andrés Funes",
+    "url": "https://andresfunes.github.io/es/"
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "name": "Búsqueda de punto en polígono",
+    "url": "https://andresfunes.github.io/es/projects/geospatial-search/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "JavaScript",
+    "inLanguage": "es",
+    "description": "Explorá cómo usé bounding boxes y coordenadas baricéntricas en PedidosYa para reducir de 200 ms a 2 ms el tiempo promedio de búsqueda de zonas de reparto."
+  }
+}</script>
+<script defer src="/zones.js"></script>
+</head><body>
+<header><a class="logo" href="/es/#top" aria-label="Andrés Funes">AF<span>.</span></a>
+<nav><a href="/es/#work">Proyectos destacados</a><a href="/es/#experience">Trayectoria</a><a href="/es/#projects">Proyectos personales</a></nav>
+<div class="lang"><a lang="en" href="/projects/geospatial-search/">EN</a> / <b>ES</b><button hidden id="theme" data-light="Activar modo claro" data-dark="Activar modo oscuro">
+<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
+<main id="top" class="case">
+<a class="pay-jump" href="/es/#work">← Andrés Funes · Proyectos destacados</a>
+<section id="zones">
+<div class="tag">PedidosYa · Zonas de reparto</div>
+<h1>Búsqueda de punto en polígono</h1>
+<p>En PedidosYa desarrollé una búsqueda de punto en polígono en dos etapas. Primero, comparaba la dirección con los límites de cada zona (<i>bounding box</i>). Solo para las zonas candidatas calculaba las coordenadas baricéntricas y verificaba si la dirección quedaba dentro del polígono.</p>
+<div class="latency">
+<div class="latency-head"><small>Simulación · 10 consultas</small><b>99 % menos latencia media</b></div>
+<div class="latency-pair"><div class="latency-card"><h3>Elasticsearch</h3><strong>200 ms</strong> de promedio
+<div class="latency-chart"></div><div class="latency-values"></div></div><div class="latency-card"><h3>Punto en polígono en dos etapas</h3><strong>2 ms</strong> de promedio
+<div class="latency-chart"></div><div class="latency-values"></div></div></div>
+<div class="latency-actions"><button type="button" class="latency-run">Simular 10 consultas</button><span aria-live="polite"></span></div>
+<p>Los promedios corresponden al caso real. Los tiempos individuales son ejemplos ficticios para ilustrar la variación. Ambas gráficas usan la misma escala de 0 a 500 ms. La reproducción es 4 veces más lenta.</p>
+</div>
+<h3>¿Cuántas pruebas evita el filtro?</h3>
+<p>Ambas búsquedas usan los mismos 1.000 polígonos en memoria y la misma prueba baricéntrica. Solo cambia el filtro previo. Los tiempos en microsegundos se miden en tu navegador.</p>
+<p>Tocá un mapa o usá las flechas. En azul se ven los candidatos y en verde las zonas que contienen el punto.</p><div class="zone-flow"><div><b>1.000</b> rectángulos revisados</div><div><b class="remaining"></b> pruebas exactas</div><div><b class="found"></b> coincidencias</div></div><div class="zone-demo">
+<div class="zone-case">
+<h3>Recorrido completo</h3>
+<p>Aplica la prueba baricéntrica a los 1.000 polígonos.</p>
+<div class="zone-stats"><div>Pruebas exactas<strong class="count"></strong></div>
+<div>Tiempo por consulta<strong class="duration"></strong></div></div>
+<svg viewBox="0 0 720 400" tabindex="0" role="application" aria-label="Recorrido completo. Tocá un mapa o usá las flechas. En azul se ven los candidatos y en verde las zonas que contienen el punto.">
+<path class="all"/><path class="candidates"/><path class="matches"/><circle class="pin" r="8"/>
+</svg></div>
+<div class="zone-case">
+<h3>Filtro por bounding box</h3>
+<p>Revisa 1.000 rectángulos. Los que contienen el punto aparecen punteados.</p>
+<div class="zone-stats"><div>Pruebas exactas<strong class="count"></strong></div>
+<div>Tiempo por consulta<strong class="duration"></strong></div></div>
+<svg viewBox="0 0 720 400" tabindex="0" role="application" aria-label="Filtro por bounding box. Tocá un mapa o usá las flechas. En azul se ven los candidatos y en verde las zonas que contienen el punto.">
+<path class="all"/><path class="candidates"/><path class="matches"/><path class="boxes"/><circle class="pin" r="8"/>
+</svg></div>
+</div>
+<div class="zone-summary"><p role="status"></p><button type="button">Probar otro punto</button></div>
+<p>El filtro por <i>bounding box</i> evita el <b class="saved"></b> de las pruebas exactas frente al recorrido completo. Una dirección puede estar dentro del rectángulo y fuera de la zona.</p>
+<p>Los tiempos son promedios de consultas repetidas en tu navegador. Excluyen la preparación de los datos y el dibujo de los mapas.</p>
+<div id="triangles">
+<small>Zona 1 · Vista ampliada</small>
+<h3>Del hexágono a cuatro triángulos</h3>
+<p>Desde V0, el primer vértice, trazamos diagonales a V2, V3 y V4. Así dividimos este hexágono convexo en cuatro triángulos. Arrastrá el punto naranja o movelo con las flechas.</p>
+<div class="geo-body">
+<div><svg viewBox="0 0 480 360" tabindex="0" role="application" aria-label="Mové el punto con las flechas"></svg>
+<div class="geo-presets"><button type="button">Dentro</button><button type="button">En la diagonal</button><button type="button">Fuera</button></div>
+</div>
+<div><div class="verdict" role="status"></div>
+<p>Elegí una fila para explorar un triángulo. Sus tres coordenadas baricéntricas son los pesos de los vértices y suman 1 antes del redondeo.</p>
+<div class="weights"></div>
+<p class="reason" aria-live="polite"></p></div></div>
+<p>El punto pertenece al polígono si al menos un triángulo tiene los tres pesos mayores o iguales a cero. Los bordes también cuentan.</p>
+</div>
+</section>
+<section class="notes">
+<h2>¿Qué aceleró la consulta?</h2>
+<p>Guardé los polígonos en memoria. Con cuatro comparaciones por zona descartaba las que dejaban la dirección fuera de su rectángulo envolvente. Solo evaluaba los triángulos de las candidatas. Los tiempos son promedios históricos y el mapa usa zonas ficticias.</p>
+<p>En cada hexágono convexo del ejemplo, uno el primer vértice con los vértices no adyacentes. Así se forman cuatro triángulos. El punto pertenece a un triángulo si sus tres coordenadas baricéntricas son no negativas y suman uno. Un polígono cóncavo puede requerir otra triangulación.</p>
+</section>
+<section><h2>Otros simuladores</h2>
+<div class="links"><a href="/es/projects/payment-gateway/">Reintentos e idempotencia en pagos →</a><a href="/es/projects/proof-of-work/">Proof of Work para venta de entradas →</a></div></section>
+</main>
+<footer><strong>Hector Andrés Funes</strong><a href="https://www.linkedin.com/in/andresfunes/">LinkedIn ↗</a><a href="https://github.com/andresfunes">GitHub ↗</a><a href="#top">Volver arriba ↑</a></footer>
+</body></html>
